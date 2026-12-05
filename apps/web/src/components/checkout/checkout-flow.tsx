@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, Check, MapPin, ShieldCheck, Store, Truck } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, ClipboardCheck, CreditCard, MapPin, ShieldCheck, ShoppingBag, Store, Truck, UserRound, type LucideIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
@@ -56,16 +56,30 @@ const STEP_FIELDS: Array<Array<keyof FormValues>> = [
 ];
 
 
+function StepHead({ id, icon: Icon, title, children }: { id: string; icon: LucideIcon; title: string; children?: ReactNode }) {
+  return (
+    <div className="mb-6 flex items-center gap-4 border-b border-border pb-5">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:text-gold-light">
+        <Icon className="size-6" aria-hidden />
+      </span>
+      <div className="min-w-0">
+        <h2 id={id} className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h2>
+        {children && <p className="mt-0.5 text-sm text-muted-foreground">{children}</p>}
+      </div>
+    </div>
+  );
+}
+
 function OptionCard({ selected, disabled, onSelect, icon: Icon, logo, title, text, extra }: { selected: boolean; disabled?: boolean; onSelect: () => void; icon?: typeof Truck; logo?: ReactNode; title: string; text?: string; extra?: string }) {
   return (
-    <button type="button" role="radio" aria-checked={selected} disabled={disabled} onClick={onSelect} className={cn('flex w-full items-start gap-3 rounded-xl border p-4 text-left transition', selected ? 'border-gold bg-gold/10 ring-1 ring-gold' : 'border-input hover:border-gold/60', disabled && 'cursor-not-allowed opacity-50')}>
-      <span className={cn('mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border', selected ? 'border-gold bg-gold text-white' : 'border-input')}>{selected && <Check className="size-3.5" aria-hidden />}</span>
-      {logo ?? (Icon && <Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />)}
+    <button type="button" role="radio" aria-checked={selected} disabled={disabled} onClick={onSelect} className={cn('group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition', selected ? 'border-primary bg-primary/[0.06] shadow-sm ring-2 ring-primary/25 dark:border-gold dark:ring-gold/30' : 'border-border bg-card hover:border-primary/40 hover:bg-primary/[0.03]', disabled && 'cursor-not-allowed opacity-50')}>
+      {logo ?? (Icon && <span className={cn('flex size-11 shrink-0 items-center justify-center rounded-xl transition', selected ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary dark:text-gold-light')}><Icon className="size-5" aria-hidden /></span>)}
       <span className="min-w-0 flex-1">
-        <span className="block font-semibold">{title}</span>
+        <span className="block font-bold">{title}</span>
         {text && <span className="mt-0.5 block text-sm text-muted-foreground">{text}</span>}
       </span>
-      {extra && <span className="whitespace-nowrap text-sm font-semibold">{extra}</span>}
+      {extra && <span className="whitespace-nowrap rounded-full bg-success/10 px-2.5 py-1 text-xs font-bold text-success">{extra}</span>}
+      <span className={cn('flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition', selected ? 'border-primary bg-primary text-primary-foreground dark:border-gold dark:bg-gold' : 'border-input')}>{selected && <Check className="size-3.5" aria-hidden />}</span>
     </button>
   );
 }
@@ -196,21 +210,30 @@ export function CheckoutFlow() {
   const row = 'flex items-center justify-between text-sm';
 
   return (
-    <div className="container-shop py-8">
-      <h1 className="mb-6 text-3xl font-extrabold tracking-tight">{t('title')}</h1>
+    <>
+      <section className="relative overflow-hidden bg-[linear-gradient(120deg,#080c3d,#1d2399)] text-white">
+        <span aria-hidden className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-white/10 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -bottom-32 right-0 size-96 rounded-full bg-[#6b73ff]/30 blur-3xl" />
+        <div className="container-shop relative pb-16 pt-8 sm:pb-20 sm:pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
+            <p className="flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold ring-1 ring-white/20"><ShieldCheck className="size-4 text-emerald-300" aria-hidden />{t('secure')}</p>
+          </div>
+          <ol className="mt-7 flex items-center" aria-label={t('title')}>
+            {steps.map((label, i) => (
+              <li key={label} className={cn('flex items-center', i < steps.length - 1 && 'flex-1')}>
+                <button type="button" onClick={() => goTo(i)} disabled={i >= step} aria-current={i === step ? 'step' : undefined} className="flex items-center gap-2.5 disabled:cursor-default">
+                  <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold transition', i === step ? 'bg-white text-[#1d2399] shadow-lg ring-4 ring-white/25' : i < step ? 'bg-[#6b73ff] text-white' : 'bg-white/10 text-white/70 ring-1 ring-inset ring-white/25')}>{i < step ? <Check className="size-4" aria-hidden /> : i + 1}</span>
+                  <span className={cn('whitespace-nowrap text-sm font-semibold', i === step ? 'block text-white' : 'hidden sm:block', i < step ? 'text-white/85' : i > step && 'text-white/55')}>{label}</span>
+                </button>
+                {i < steps.length - 1 && <span className={cn('mx-3 h-0.5 min-w-3 flex-1 rounded-full sm:mx-4', i < step ? 'bg-[#8f97ff]' : 'bg-white/20')} aria-hidden />}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <ol className="mb-8 flex items-center gap-2 overflow-x-auto" aria-label={t('title')}>
-        {steps.map((label, i) => (
-          <li key={label} className="flex items-center gap-2">
-            <button type="button" onClick={() => goTo(i)} disabled={i >= step} aria-current={i === step ? 'step' : undefined} className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition', i === step ? 'border-gold bg-gold/15' : i < step ? 'border-success/50 text-success hover:bg-success/10' : 'border-border text-muted-foreground')}>
-              <span className={cn('flex size-5 items-center justify-center rounded-full text-xs', i < step ? 'bg-success text-white' : i === step ? 'bg-gold-gradient text-white' : 'bg-muted')}>{i < step ? <Check className="size-3" aria-hidden /> : i + 1}</span>
-              <span className="whitespace-nowrap">{label}</span>
-            </button>
-            {i < steps.length - 1 && <span className="h-px w-4 bg-border sm:w-8" aria-hidden />}
-          </li>
-        ))}
-      </ol>
-
+      <div className="container-shop relative z-10 -mt-8 pb-16 sm:-mt-10">
       {banner && (
         <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-promo/40 bg-promo/10 p-4">
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-promo" aria-hidden />
@@ -219,14 +242,13 @@ export function CheckoutFlow() {
         </div>
       )}
 
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_400px]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_400px] lg:gap-8">
         {/* The coupon box in the summary is its own <form>, so the summary sits beside this form, not inside it. */}
-        <form onSubmit={handleSubmit((values) => place.mutate(values))} noValidate className="rounded-2xl border border-border bg-card p-5 sm:p-7">
+        <form onSubmit={handleSubmit((values) => place.mutate(values))} noValidate className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
           {/* 1 · Contact */}
           {step === 0 && (
             <section aria-labelledby="s0">
-              <h2 id="s0" className="mb-1 text-xl font-bold">{t('contactTitle')}</h2>
-              <p className="mb-5 text-sm text-muted-foreground">{user ? t('signedInAs', { email: user.email }) : <>{t('guestNote')} {t('haveAccount')} <Link href="/login?next=/checkout" className="font-semibold text-primary hover:underline dark:text-gold-light">{t('signIn')}</Link></>}</p>
+              <StepHead id="s0" icon={UserRound} title={t('contactTitle')}>{user ? t('signedInAs', { email: user.email }) : <>{t('guestNote')} {t('haveAccount')} <Link href="/login?next=/checkout" className="font-semibold text-primary hover:underline dark:text-gold-light">{t('signIn')}</Link></>}</StepHead>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t('fullName')} htmlFor="name" error={err('name')} className="sm:col-span-2"><Input id="name" autoComplete="name" aria-invalid={!!errors.name} {...register('name')} /></Field>
                 <Field label={t('email')} htmlFor="email" error={err('email')} hint={t('emailHint')}><Input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register('email')} /></Field>
@@ -238,14 +260,14 @@ export function CheckoutFlow() {
           {/* 2 · Delivery */}
           {step === 1 && (
             <section aria-labelledby="s1">
-              <h2 id="s1" className="mb-4 text-xl font-bold">{t('deliveryTitle')}</h2>
+              <StepHead id="s1" icon={Truck} title={t('deliveryTitle')} />
               <div role="radiogroup" aria-labelledby="s1" className="grid gap-3">
                 {options.fulfillment.pickup && <OptionCard selected={fulfillment === 'OFFICE_PICKUP'} onSelect={() => setValue('fulfillment', 'OFFICE_PICKUP')} icon={Store} title={t('pickupOption')} text={t('pickupHint')} extra={c('free')} />}
                 {options.fulfillment.delivery && <OptionCard selected={fulfillment === 'DELIVERY'} onSelect={() => setValue('fulfillment', 'DELIVERY')} icon={Truck} title={t('deliveryOption')} text={t('deliveryHint')} />}
               </div>
 
               {fulfillment === 'OFFICE_PICKUP' && options.office.name && (
-                <div className="mt-5 flex items-start gap-3 rounded-xl bg-muted p-4 text-sm"><MapPin className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden /><div><p className="font-semibold">{t('pickupLocation')}</p><p>{options.office.name}</p><p className="text-muted-foreground">{options.office.addressLine}</p></div></div>
+                <div className="mt-5 flex items-start gap-3 rounded-2xl bg-primary/[0.06] p-4 text-sm ring-1 ring-inset ring-primary/15"><MapPin className="mt-0.5 size-5 shrink-0 text-primary dark:text-gold-light" aria-hidden /><div><p className="font-semibold">{t('pickupLocation')}</p><p>{options.office.name}</p><p className="text-muted-foreground">{options.office.addressLine}</p></div></div>
               )}
 
               {fulfillment === 'DELIVERY' && (
@@ -282,12 +304,12 @@ export function CheckoutFlow() {
           {/* 3 · Payment */}
           {step === 2 && (
             <section aria-labelledby="s2">
-              <h2 id="s2" className="mb-4 text-xl font-bold">{t('paymentTitle')}</h2>
+              <StepHead id="s2" icon={CreditCard} title={t('paymentTitle')} />
               {methods.length === 0 ? <p role="alert" className="rounded-lg border border-promo/40 bg-promo/10 p-4 text-sm text-promo">{t('noMethods')}</p> : (
                 <div role="radiogroup" aria-labelledby="s2" className="grid gap-3">
                   {options.paymentMethods.map((m) => {
                     const blocked = fulfillment === 'DELIVERY' && m.pickupOnly;
-                    return <OptionCard key={m.method} selected={paymentMethod === m.method} disabled={blocked} onSelect={() => setValue('paymentMethod', m.method)} logo={<PaymentLogo method={m.method} label={m.name} iconOnly />} title={m.name} text={blocked ? t('pickupOnly') : m.instructions} />;
+                    return <OptionCard key={m.method} selected={paymentMethod === m.method} disabled={blocked} onSelect={() => setValue('paymentMethod', m.method)} logo={<PaymentLogo method={m.method} label={m.name} iconOnly className="h-11 min-w-11 rounded-xl px-2" />} title={m.name} text={blocked ? t('pickupOnly') : m.instructions} />;
                   })}
                 </div>
               )}
@@ -299,8 +321,8 @@ export function CheckoutFlow() {
           {/* 4 · Review */}
           {step === 3 && (
             <section aria-labelledby="s3">
-              <h2 id="s3" className="mb-4 text-xl font-bold">{t('reviewTitle')}</h2>
-              <dl className="divide-y divide-border rounded-xl border border-border">
+              <StepHead id="s3" icon={ClipboardCheck} title={t('reviewTitle')} />
+              <dl className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-muted/30">
                 {[
                   [0, t('contactTitle'), `${v.name} · ${v.email} · ${v.phone}`],
                   [1, t('deliveryTitle'), fulfillment === 'DELIVERY' ? `${v.recipientName} · ${v.addressLine}, ${zone?.name ?? ''}` : `${t('pickupOption')} — ${options.office.name ?? ''}`],
@@ -318,26 +340,34 @@ export function CheckoutFlow() {
           )}
 
           {/* Keys on the two buttons below: "Continue" must be unmounted, not morphed into the submit button mid-click (that would submit the form). */}
-          <div className="mt-8 flex items-center justify-between gap-3">
-            {step > 0 ? <Button type="button" variant="ghost" onClick={() => setStep((s) => s - 1)}>{t('back')}</Button> : <span />}
-            {step < 3 ? <Button key="next" type="button" size="lg" onClick={next} disabled={step === 2 && methods.length === 0}>{t('next')}</Button> : <Button key="submit" type="submit" size="lg" loading={place.isPending} className="min-w-52">{place.isPending ? t('placing') : t('placeOrder')}</Button>}
+          <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-6">
+            {step > 0 ? <Button type="button" variant="ghost" onClick={() => setStep((s) => s - 1)}><ArrowLeft aria-hidden />{t('back')}</Button> : <span />}
+            {step < 3 ? <Button key="next" type="button" size="lg" className="h-12 min-w-40 px-8" onClick={next} disabled={step === 2 && methods.length === 0}>{t('next')}<ArrowRight aria-hidden /></Button> : <Button key="submit" type="submit" size="lg" loading={place.isPending} className="h-12 min-w-52 px-8">{place.isPending ? t('placing') : t('placeOrder')}</Button>}
           </div>
-          <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 text-success" aria-hidden />{t('secure')}</p>
         </form>
 
         {/* Summary */}
-        <aside className="space-y-4 rounded-2xl border border-border bg-card p-5 lg:sticky lg:top-32" aria-label={t('summary')}>
-          <div className="flex items-center justify-between"><h2 className="font-bold">{t('summary')}</h2><Link href="/cart" className="text-xs font-semibold text-primary hover:underline dark:text-gold-light">{t('editCart')}</Link></div>
-          <ul className="max-h-72 divide-y divide-border overflow-y-auto">{cart!.items.map((line) => <CartLine key={line.variantId} line={line} compact />)}</ul>
-          <CouponForm cart={cart as CartData} />
-          <dl className="space-y-2 border-t border-border pt-4">
-            <div className={row}><dt className="text-muted-foreground">{c('subtotal')}</dt><dd className="tabular-nums">{formatMoney(cart!.totals.subtotal, locale)}</dd></div>
-            {cart!.totals.discount > 0 && <div className={row}><dt className="text-muted-foreground">{c('discount')} ({cart!.totals.couponCode})</dt><dd className="tabular-nums text-success">−{formatMoney(cart!.totals.discount, locale)}</dd></div>}
-            <div className={row}><dt className="text-muted-foreground">{t('deliveryFee')}</dt><dd className="tabular-nums">{fulfillment === 'OFFICE_PICKUP' ? c('free') : shipping === null ? <span className="text-xs text-muted-foreground">{t('chooseMunicipalityFirst')}</span> : shipping === 0 ? c('free') : formatMoney(shipping, locale)}</dd></div>
-            <div className="flex items-center justify-between border-t border-border pt-3"><dt className="font-semibold">{c('total')}</dt><dd className="text-2xl font-extrabold tabular-nums">{formatMoney(total, locale)}</dd></div>
-          </dl>
+        <aside className="overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:sticky lg:top-32" aria-label={t('summary')}>
+          <div className="flex items-center justify-between bg-[linear-gradient(120deg,#080c3d,#1d2399)] px-5 py-4 text-white">
+            <h2 className="flex items-center gap-2.5 font-bold"><ShoppingBag className="size-5 text-[#aab0ff]" aria-hidden />{t('summary')}</h2>
+            <Link href="/cart" className="text-xs font-semibold text-white/80 underline-offset-2 hover:text-white hover:underline">{t('editCart')}</Link>
+          </div>
+          <div className="space-y-4 p-5">
+            <ul className="max-h-72 divide-y divide-border overflow-y-auto">{cart!.items.map((line) => <CartLine key={line.variantId} line={line} compact />)}</ul>
+            <CouponForm cart={cart as CartData} />
+            <dl className="space-y-2.5 border-t border-dashed border-border pt-4">
+              <div className={row}><dt className="text-muted-foreground">{c('subtotal')}</dt><dd className="font-medium tabular-nums">{formatMoney(cart!.totals.subtotal, locale)}</dd></div>
+              {cart!.totals.discount > 0 && <div className={row}><dt className="text-muted-foreground">{c('discount')} ({cart!.totals.couponCode})</dt><dd className="font-medium tabular-nums text-success">−{formatMoney(cart!.totals.discount, locale)}</dd></div>}
+              <div className={row}><dt className="text-muted-foreground">{t('deliveryFee')}</dt><dd className="font-medium tabular-nums">{fulfillment === 'OFFICE_PICKUP' ? <span className="text-success">{c('free')}</span> : shipping === null ? <span className="text-xs text-muted-foreground">{t('chooseMunicipalityFirst')}</span> : shipping === 0 ? <span className="text-success">{c('free')}</span> : formatMoney(shipping, locale)}</dd></div>
+              <div className="!mt-4 flex items-center justify-between rounded-2xl bg-primary/10 px-4 py-3"><dt className="font-bold">{c('total')}</dt><dd className="text-2xl font-extrabold tabular-nums text-primary dark:text-gold-light">{formatMoney(total, locale)}</dd></div>
+            </dl>
+            <ul className="flex flex-wrap items-center justify-center gap-1.5 border-t border-border pt-4" aria-label={t('paymentTitle')}>
+              {options.paymentMethods.map((m) => <li key={m.method}><PaymentLogo method={m.method} label={m.name} iconOnly className="h-8 min-w-8 px-1.5" /></li>)}
+            </ul>
+          </div>
         </aside>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
