@@ -61,7 +61,7 @@ function Slide({ slide, index }: { slide: HeroSlideData; index: number }) {
         </div>
 
         <div className="relative order-1 mx-auto aspect-[7/5] w-full max-w-xl lg:order-2 lg:max-w-none">
-          <div className="absolute inset-0 overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-border">
+          <div className="absolute inset-0 overflow-hidden rounded-[1.75rem] bg-card shadow-[0_30px_60px_-24px_rgb(33_39_176/0.45)] ring-1 ring-primary/10">
             {/* Light-mode and dark-mode artwork can differ. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={slide.image.url} alt={slide.image.alt} className={cn(img, slide.image.darkUrl && 'dark:hidden')} fetchPriority={index === 0 ? 'high' : 'auto'} />
@@ -123,7 +123,9 @@ export function HeroSlider({ slides }: { slides: HeroSlideData[] }) {
   const nav = 'absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/80 text-foreground shadow backdrop-blur transition hover:border-gold hover:text-gold xl:flex';
   return (
     <section aria-roledescription="carousel" aria-label={t('region')} className="relative overflow-hidden bg-[linear-gradient(135deg,var(--hero-from),var(--hero-to))]">
-      <div ref={viewport} className="overflow-hidden">
+      <span aria-hidden className="pointer-events-none absolute -right-28 -top-28 size-[440px] rounded-full bg-primary/10 blur-3xl" />
+      <span aria-hidden className="pointer-events-none absolute -bottom-32 left-[-6rem] size-72 rounded-full bg-primary/5 blur-3xl" />
+      <div ref={viewport} className="relative overflow-hidden">
         <div className="flex">
           {slides.map((s, i) => (
             <div key={s.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} className="min-w-0 shrink-0 grow-0 basis-full">

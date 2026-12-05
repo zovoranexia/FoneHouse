@@ -43,3 +43,10 @@ Tools: Python 3 with PIL / numpy / scipy only (no AI model, nothing downloaded).
 * `categories/` (800×800): smartphones, speakers, earbuds, headphones = keyed studio cut-outs; wearables (watch photo) and accessories (fan photo) = crops, so those two have a photographic backdrop.
 * `logo/`: originals copied; favicons are cut from the **round** logo with a transparent outside (`favicon-32/180/512.png`).
 * Poster facts worth putting in product descriptions are in `posterFacts` / `posterPriceUsd` (only where a price is printed on a poster: Mintt NIU 2 $115, P26 $104, M6 SE $99, Rival 4 $133, JBL Sense Lite $110, Soundgear Clips $129, Sense Pro $159, Endurance Pace $89, Endurance Peak 4 $129, Endurance Zone $129). All other products have no price in the source.
+
+## Hero images, second pass (December 2026)
+`hero-1` (A07s), `hero-2` (JBL line-up), `hero-3` (PartyBox + Charge) and `hero-7` (Galaxy Buds4 Pro) were rebuilt from keyed cut-outs on one shared backdrop
+(white to lavender gradient, a spotlight, one soft disc with two thin rings, contact shadows) with the products centred and sized together, so every
+studio slide has the same framing. The A07s floor remnants were removed; the Buds4 Pro was keyed from the text-free banner (its right stem had to be
+patched where the silver reflection matched the backdrop) and bleeds off the bottom edge like the source. `hero-4`, `hero-5`, `hero-6` are still crops of the
+lifestyle photos. All hero pictures are 1400 x 1000 and shown in a rounded card by `components/home/hero-slider.tsx`.
