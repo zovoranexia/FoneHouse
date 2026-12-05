@@ -156,7 +156,7 @@ const PRODUCTS: ProductSeed[] = [
     tags: ['samsung', 'galaxy', '5g'],
   },
   {
-    slug: 'samsung-galaxy-a07s', sku: 'FH-SAM-A07S', category: 'smartphones', brand: 'samsung', name: 'Samsung Galaxy A07s',
+    slug: 'samsung-galaxy-a07s', sku: 'FH-SAM-A07S', category: 'smartphones', brand: 'samsung', name: 'Samsung Galaxy A07s', isNew: true,
     short: L('6.7" HD+ 90 Hz screen, Helio G99+ processor and 6 years of updates.', 'Ekran 6.7" HD+ 90 Hz, prosesadór Helio G99+ no atualizasaun tinan 6.', 'Ecrã de 6,7" HD+ a 90 Hz, processador Helio G99+ e 6 anos de atualizações.', 'Layar 6,7" HD+ 90 Hz, prosesor Helio G99+, dan pembaruan 6 tahun.'),
     specs: [
       spec(SPEC.display, '6.7" HD+ TFT, 90 Hz'),
