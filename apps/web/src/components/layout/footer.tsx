@@ -62,6 +62,7 @@ export async function Footer({ settings }: { settings: PublicSettings | null }) 
             <li><Link className={a} href="/store?sort=popular">{t('bestSellers')}</Link></li>
             <li><Link className={a} href="/deals">{n('deals')}</Link></li>
             <li><Link className={a} href="/brands">{n('brands')}</Link></li>
+            <li><Link className={a} href="/rewards">{t('rewards')}</Link></li>
           </ul>
         </nav>
 

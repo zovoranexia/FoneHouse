@@ -158,7 +158,8 @@
     "social": "Ikuti kami",
     "paymentMethods": "Metode pembayaran yang diterima",
     "bankTransfer": "Transfer Bank",
-    "cashAtOffice": "Tunai di Kantor"
+    "cashAtOffice": "Tunai di Kantor",
+    "rewards": "Rewards Club"
   },
   "errors": {
     "notFoundTitle": "Halaman tidak ditemukan",
@@ -553,5 +554,45 @@
   },
   "orderExtra": {
     "pendingHint": "Kami sedang menyiapkan pesanan Anda."
+  },
+  "rewards": {
+    "title": "Rewards Club",
+    "soon": "Segera hadir",
+    "titleLead": "FoneHaus",
+    "titleAccent": "Rewards Club",
+    "intro": "Lebih banyak ponsel. Lebih banyak pilihan. Dan lebih banyak hadiah untuk Anda yang berbelanja bersama kami.",
+    "join": "Gabung gratis",
+    "signIn": "Masuk",
+    "howTitle": "Cara kerjanya",
+    "step1": "Gabung gratis",
+    "step1Text": "Buat akun FoneHaus Anda secara online dalam semenit.",
+    "step2": "Tunjukkan kartu Anda",
+    "step2Text": "Pindai kartu atau kode QR di toko, atau cukup masuk saat berbelanja online.",
+    "step3": "Nikmati hadiahnya",
+    "step3Text": "Kumpulkan manfaat anggota setiap kali berbelanja bersama kami.",
+    "benefitsTitle": "Manfaat anggota",
+    "b1": "Poin di setiap pembelian",
+    "b1Text": "Kumpulkan poin saat berbelanja di toko atau online.",
+    "b2": "Penawaran khusus anggota",
+    "b2Text": "Harga dan promo istimewa untuk anggota.",
+    "b3": "Akses lebih awal",
+    "b3Text": "Jadi yang pertama melihat produk baru dan peluncuran.",
+    "b4": "Kejutan ulang tahun",
+    "b4Text": "Sesuatu dari kami di hari ulang tahun Anda.",
+    "b5": "Dukungan prioritas",
+    "b5Text": "Bantuan lebih cepat untuk pesanan, garansi, dan perbaikan.",
+    "b6": "Acara peluncuran",
+    "b6Text": "Undangan ke peluncuran dan acara di toko.",
+    "tiersTitle": "Tiga tingkat",
+    "tiersIntro": "Semua mulai sebagai Member. Pelanggan setia naik ke Plus dan Elite.",
+    "tierMember": "Member",
+    "tierMemberText": "Awal untuk semua orang. Gratis.",
+    "tierPlus": "Plus",
+    "tierPlusText": "Untuk pelanggan yang sering kembali.",
+    "tierElite": "Elite",
+    "tierEliteText": "Untuk anggota kami yang paling setia.",
+    "ctaTitle": "Siap bergabung?",
+    "ctaText": "Buat akun Anda dan jadi yang pertama saat Rewards Club dibuka.",
+    "note": "Pratinjau program: manfaat, tingkat, dan desain kartu dikonfirmasi saat peluncuran."
   }
 }

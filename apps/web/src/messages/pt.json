@@ -158,7 +158,8 @@
     "social": "Siga-nos",
     "paymentMethods": "Métodos de pagamento aceites",
     "bankTransfer": "Transferência Bancária",
-    "cashAtOffice": "Dinheiro no Escritório"
+    "cashAtOffice": "Dinheiro no Escritório",
+    "rewards": "Rewards Club"
   },
   "errors": {
     "notFoundTitle": "Página não encontrada",
@@ -553,5 +554,45 @@
   },
   "orderExtra": {
     "pendingHint": "Estamos a preparar a sua encomenda."
+  },
+  "rewards": {
+    "title": "Rewards Club",
+    "soon": "Em breve",
+    "titleLead": "O",
+    "titleAccent": "FoneHaus Rewards Club",
+    "intro": "Mais telemóveis. Mais escolha. E mais recompensas para quem compra connosco.",
+    "join": "Aderir gratuitamente",
+    "signIn": "Entrar",
+    "howTitle": "Como funciona",
+    "step1": "Adira gratuitamente",
+    "step1Text": "Crie a sua conta FoneHaus online em um minuto.",
+    "step2": "Mostre o seu cartão",
+    "step2Text": "Leia o cartão ou o código QR na loja, ou basta iniciar sessão nas compras online.",
+    "step3": "Aproveite as recompensas",
+    "step3Text": "Acumule benefícios de membro sempre que comprar connosco.",
+    "benefitsTitle": "Benefícios para membros",
+    "b1": "Pontos em cada compra",
+    "b1Text": "Acumule pontos nas compras em loja ou online.",
+    "b2": "Ofertas exclusivas",
+    "b2Text": "Preços especiais e promoções feitos para membros.",
+    "b3": "Acesso antecipado",
+    "b3Text": "Seja o primeiro a ver novidades e lançamentos.",
+    "b4": "Um miminho de aniversário",
+    "b4Text": "Uma pequena surpresa nossa no seu aniversário.",
+    "b5": "Apoio prioritário",
+    "b5Text": "Ajuda mais rápida com encomendas, garantia e reparações.",
+    "b6": "Eventos de lançamento",
+    "b6Text": "Convites para lançamentos e eventos em loja.",
+    "tiersTitle": "Três níveis",
+    "tiersIntro": "Todos começam como Membro. Os clientes frequentes sobem para Plus e Elite.",
+    "tierMember": "Membro",
+    "tierMemberText": "Onde todos começam. Adesão gratuita.",
+    "tierPlus": "Plus",
+    "tierPlusText": "Para quem volta com frequência.",
+    "tierElite": "Elite",
+    "tierEliteText": "Para os nossos membros mais fiéis.",
+    "ctaTitle": "Pronto para aderir?",
+    "ctaText": "Crie a sua conta e seja dos primeiros quando o Rewards Club abrir.",
+    "note": "Pré-visualização do programa: benefícios, níveis e design do cartão são confirmados no lançamento."
   }
 }

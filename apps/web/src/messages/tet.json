@@ -158,7 +158,8 @@
     "social": "Tuir ami",
     "paymentMethods": "Forma pagamentu ne'ebé simu",
     "bankTransfer": "Transferénsia Bankária",
-    "cashAtOffice": "Osan Kontante iha Eskritóriu"
+    "cashAtOffice": "Osan Kontante iha Eskritóriu",
+    "rewards": "Rewards Club"
   },
   "errors": {
     "notFoundTitle": "Pájina la hetan",
@@ -553,5 +554,45 @@
   },
   "orderExtra": {
     "pendingHint": "Ami hari'i hela ita-nia enkomenda."
+  },
+  "rewards": {
+    "title": "Rewards Club",
+    "soon": "Sei mai",
+    "titleLead": "FoneHaus",
+    "titleAccent": "Rewards Club",
+    "intro": "Telemóvel liu tan. Eskolla liu tan. No rekompensa liu tan ba ema sira ne’ebé sosa ho ami.",
+    "join": "Hatama ba fahe",
+    "signIn": "Hatama",
+    "howTitle": "Oinsá servisu",
+    "step1": "Hatama ba fahe",
+    "step1Text": "Kria ita-nia konta FoneHaus online iha minutu ida.",
+    "step2": "Hatudu ita-nia kartaun",
+    "step2Text": "Scan ita-nia kartaun ka kódigu QR iha loja, ka hatama deit bainhira sosa online.",
+    "step3": "Goza rekompensa",
+    "step3Text": "Hetan benefísiu membru ba bainhira ita sosa ho ami.",
+    "benefitsTitle": "Benefísiu membru",
+    "b1": "Pontu iha kada sosa",
+    "b1Text": "Halibur pontu bainhira sosa iha loja ka online.",
+    "b2": "Oferta ba membru deit",
+    "b2Text": "Folin espesiál no oferta ba membru sira.",
+    "b3": "Asesu uluk",
+    "b3Text": "Sai ema uluk atu haree sasán foun no lansamentu.",
+    "b4": "Prezente aniversáriu",
+    "b4Text": "Buat ki’ik ida husi ami iha ita-nia loron moris.",
+    "b5": "Apoiu prioridade",
+    "b5Text": "Ajuda lalais liu ba enkomenda, garantia no ripara.",
+    "b6": "Eventu lansamentu",
+    "b6Text": "Konvite ba lansamentu no eventu iha loja.",
+    "tiersTitle": "Nivel tolu",
+    "tiersIntro": "Ema hotu hahú nu’udar Membru. Sosa-na’in regulár sobe ba Plus no Elite.",
+    "tierMember": "Membru",
+    "tierMemberText": "Fatin ne’ebé ema hotu hahú. Gratuita.",
+    "tierPlus": "Plus",
+    "tierPlusText": "Ba sosa-na’in sira ne’ebé fila fali beibeik.",
+    "tierElite": "Elite",
+    "tierEliteText": "Ba ami-nia membru ne’ebé lealdade liu.",
+    "ctaTitle": "Prontu atu hatama?",
+    "ctaText": "Kria ita-nia konta no sai uluk bainhira Rewards Club loke.",
+    "note": "Previsaun ba programa: benefísiu, nivel no dezeñu kartaun sei konfirma bainhira lansa."
   }
 }

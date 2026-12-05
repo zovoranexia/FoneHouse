@@ -158,7 +158,8 @@
     "social": "Follow us",
     "paymentMethods": "Accepted payment methods",
     "bankTransfer": "Bank Transfer",
-    "cashAtOffice": "Cash at Office"
+    "cashAtOffice": "Cash at Office",
+    "rewards": "Rewards Club"
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -553,5 +554,45 @@
   },
   "orderExtra": {
     "pendingHint": "We are setting up your order."
+  },
+  "rewards": {
+    "title": "Rewards Club",
+    "soon": "Coming soon",
+    "titleLead": "The FoneHaus",
+    "titleAccent": "Rewards Club",
+    "intro": "More phones. More choice. And more rewards for the people who shop with us.",
+    "join": "Join for free",
+    "signIn": "Sign in",
+    "howTitle": "How it works",
+    "step1": "Join for free",
+    "step1Text": "Create your FoneHaus account online in a minute.",
+    "step2": "Show your card",
+    "step2Text": "Scan your card or QR code in store, or simply sign in when you shop online.",
+    "step3": "Enjoy the rewards",
+    "step3Text": "Collect member benefits every time you shop with us.",
+    "benefitsTitle": "Member benefits",
+    "b1": "Points on every purchase",
+    "b1Text": "Collect points when you shop in store or online.",
+    "b2": "Member-only offers",
+    "b2Text": "Special prices and deals made for members.",
+    "b3": "Early access",
+    "b3Text": "Be the first to see new arrivals and launches.",
+    "b4": "A birthday treat",
+    "b4Text": "A little something from us on your birthday.",
+    "b5": "Priority support",
+    "b5Text": "Faster help with orders, warranty and repairs.",
+    "b6": "Launch events",
+    "b6Text": "Invitations to launches and in-store events.",
+    "tiersTitle": "Three levels",
+    "tiersIntro": "Everyone starts as a Member. Regular shoppers move up to Plus and Elite.",
+    "tierMember": "Member",
+    "tierMemberText": "Where everyone starts. Free to join.",
+    "tierPlus": "Plus",
+    "tierPlusText": "For shoppers who come back often.",
+    "tierElite": "Elite",
+    "tierEliteText": "For our most loyal members.",
+    "ctaTitle": "Ready to join?",
+    "ctaText": "Create your account and be first in line when the Rewards Club opens.",
+    "note": "Preview of the programme: benefits, levels and the card design are confirmed at launch."
   }
 }
