@@ -92,7 +92,6 @@ export async function Footer({ settings }: { settings: PublicSettings | null }) 
             {(
               [
                 ['BANK_TRANSFER', t('bankTransfer')],
-                ['PAYPAL', 'PayPal'],
                 ['TPAY', 'T-Pay'],
                 ['MOSAN', 'Mosan'],
                 ['CASH_AT_OFFICE', t('cashAtOffice')],

@@ -158,10 +158,10 @@ export async function seedContent(prisma: PrismaClient, productId: Map<string, s
       id: ANNOUNCEMENT_ID,
       message: json(
         L(
-          'More phones. More choice. Pay by bank transfer, T-Pay, Mosan, PayPal or cash at our office.',
-          'Telemóvel liu tan. Eskolla liu tan. Selu ho transferénsia bankária, T-Pay, Mosan, PayPal ka osan kontante iha ami-nia eskritóriu.',
-          'Mais telemóveis. Mais escolha. Pague por transferência bancária, T-Pay, Mosan, PayPal ou em dinheiro no nosso escritório.',
-          'Lebih banyak ponsel. Lebih banyak pilihan. Bayar lewat transfer bank, T-Pay, Mosan, PayPal, atau tunai di kantor kami.',
+          'More phones. More choice. Pay by bank transfer, T-Pay, Mosan or cash at our office.',
+          'Telemóvel liu tan. Eskolla liu tan. Selu ho transferénsia bankária, T-Pay, Mosan ka osan kontante iha ami-nia eskritóriu.',
+          'Mais telemóveis. Mais escolha. Pague por transferência bancária, T-Pay, Mosan ou em dinheiro no nosso escritório.',
+          'Lebih banyak ponsel. Lebih banyak pilihan. Bayar lewat transfer bank, T-Pay, Mosan, atau tunai di kantor kami.',
         ),
       ),
       linkUrl: '/store',
