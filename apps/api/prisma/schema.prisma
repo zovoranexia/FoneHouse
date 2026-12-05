@@ -769,7 +769,7 @@ model ShippingZone {
 
 model Order {
   id          String      @id @default(uuid(7)) @db.Uuid
-  /// Human-friendly public reference, e.g. VNV-260315-7K2Q. Used with email/phone on /track-order.
+  /// Human-friendly public reference, e.g. FH-260315-7K2Q. Used with email/phone on /track-order.
   orderNumber String      @unique
   status      OrderStatus @default(PENDING)
 

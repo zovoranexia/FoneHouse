@@ -333,7 +333,7 @@ await check('place a bank-transfer pickup order: server-side prices, coupon, res
   expectStatus(out.res, 201);
   const o = out.res.json.order;
   o1 = { number: o.orderNumber, contact: out.contact, jar, key: `idem-${run}-o1` };
-  assert.match(o.orderNumber, /^VNV-\d{6}-[A-Z2-9]{5}$/);
+  assert.match(o.orderNumber, /^FH-\d{6}-[A-Z2-9]{5}$/);
   assert.equal(o.status, 'AWAITING_PAYMENT');
   assert.deepEqual([o.totals.subtotal, o.totals.discount, o.totals.shipping, o.totals.total], [200, 20, 0, 180]);
   assert.equal(o.totals.couponCode, fx.coupon.code);
@@ -390,7 +390,7 @@ await check('two shoppers racing for the last units: exactly one wins, stock is 
 group('Order tracking');
 await check('tracking needs the order number AND the e-mail or phone used at checkout', async () => {
   expectStatus(await track(o1.number, 'someone.else@example.com'), 404);
-  expectStatus(await track('VNV-000000-ZZZZZ', o1.contact), 404);
+  expectStatus(await track('FH-000000-ZZZZZ', o1.contact), 404);
   expectStatus(await post('/orders/track', { orderNumber: 'nonsense', contact: o1.contact }), 400);
   const byMail = await track(o1.number.toLowerCase(), o1.contact.toUpperCase());
   expectStatus(byMail, 200);
@@ -409,7 +409,7 @@ await check('the tracking view leaks no contact details, addresses or internal d
 });
 await check('tracking is rate limited per order number', async () => {
   let limited = false;
-  for (let i = 0; i < 20 && !limited; i++) limited = (await track('VNV-111111-AAAAA', 'x@example.com')).status === 429;
+  for (let i = 0; i < 20 && !limited; i++) limited = (await track('FH-111111-AAAAA', 'x@example.com')).status === 429;
   assert.ok(limited, 'expected a 429 within 20 attempts');
   await resetRateLimits();
 });

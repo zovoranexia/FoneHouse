@@ -403,7 +403,16 @@
     "needHelp": "Presiza ajuda ba enkomenda ne'e?",
     "contactSupport": "Kontaktu apoiu",
     "saveHint": "Dika: rai ita-nia númeru enkomenda. Presiza ho emaíl ka telefone atu tuir enkomenda ne'e.",
-    "refresh": "Atualiza"
+    "refresh": "Atualiza",
+    "trackHowTitle": "Oinsá lakon-orden servisu",
+    "trackStep1": "Hetan ita-nia númeru enkomenda",
+    "trackStep1Text": "Iha ita-nia e-mail konfirmasaun no iha slip enkomenda.",
+    "trackStep2": "Hatama ita-nia kontaktu",
+    "trackStep2Text": "E-mail ka númeru telefone ne’ebé uza bainhira halo pagamentu.",
+    "trackStep3": "Haree estatutu",
+    "trackStep3Text": "Pagamentu, prepara, entrega ka foti, atualiza tuir progresu.",
+    "trackHelpTitle": "La hetan ita-nia enkomenda?",
+    "trackHelpText": "Kontaktu ami ho ita-nia númeru enkomenda no ami sei ajuda."
   },
   "auth": {
     "loginTitle": "Bem-vindu fila mai",

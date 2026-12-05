@@ -403,7 +403,16 @@
     "needHelp": "Need help with this order?",
     "contactSupport": "Contact support",
     "saveHint": "Tip: save your order number. You will need it with your e-mail or phone to track this order.",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "trackHowTitle": "How tracking works",
+    "trackStep1": "Find your order number",
+    "trackStep1Text": "It is in your confirmation e-mail and on your order slip.",
+    "trackStep2": "Enter your contact",
+    "trackStep2Text": "The e-mail address or phone number you used at checkout.",
+    "trackStep3": "See the status",
+    "trackStep3Text": "Payment, preparation, delivery or pickup, updated as it happens.",
+    "trackHelpTitle": "Cannot find your order?",
+    "trackHelpText": "Contact us with your order number and we will help."
   },
   "auth": {
     "loginTitle": "Welcome back",

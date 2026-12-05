@@ -13,10 +13,10 @@ import { PaymentsService } from './payments.service';
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 
 class PayPalCreateDto {
-  @ApiProperty({ example: 'VNV-261124-7K2QX' })
+  @ApiProperty({ example: 'FH-261124-7K2QX' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim().toUpperCase() : value))
   @IsString()
-  @Matches(/^VNV-\d{6}-[A-Z0-9]{5}$/)
+  @Matches(/^FH-\d{6}-[A-Z0-9]{5}$/)
   orderNumber!: string;
 
   @ApiPropertyOptional({ description: 'E-mail or phone used at checkout (not needed for the signed-in owner)' })

@@ -403,7 +403,16 @@
     "needHelp": "Precisa de ajuda com esta encomenda?",
     "contactSupport": "Contactar o apoio",
     "saveHint": "Dica: guarde o número da encomenda. Vai precisar dele com o e-mail ou telefone para a acompanhar.",
-    "refresh": "Atualizar"
+    "refresh": "Atualizar",
+    "trackHowTitle": "Como funciona o acompanhamento",
+    "trackStep1": "Encontre o número da encomenda",
+    "trackStep1Text": "Está no e-mail de confirmação e no talão da encomenda.",
+    "trackStep2": "Indique o seu contacto",
+    "trackStep2Text": "O e-mail ou número de telefone usado no pagamento.",
+    "trackStep3": "Veja o estado",
+    "trackStep3Text": "Pagamento, preparação, entrega ou levantamento, atualizado em tempo real.",
+    "trackHelpTitle": "Não encontra a sua encomenda?",
+    "trackHelpText": "Contacte-nos com o número da encomenda e ajudamos."
   },
   "auth": {
     "loginTitle": "Bem-vindo de volta",

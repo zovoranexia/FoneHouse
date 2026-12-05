@@ -403,7 +403,16 @@
     "needHelp": "Butuh bantuan untuk pesanan ini?",
     "contactSupport": "Hubungi bantuan",
     "saveHint": "Tips: simpan nomor pesanan. Anda memerlukannya bersama e-mail atau telepon untuk melacak pesanan ini.",
-    "refresh": "Segarkan"
+    "refresh": "Segarkan",
+    "trackHowTitle": "Cara kerja pelacakan",
+    "trackStep1": "Temukan nomor pesanan",
+    "trackStep1Text": "Ada di e-mail konfirmasi dan di slip pesanan Anda.",
+    "trackStep2": "Masukkan kontak Anda",
+    "trackStep2Text": "Alamat e-mail atau nomor telepon yang dipakai saat checkout.",
+    "trackStep3": "Lihat statusnya",
+    "trackStep3Text": "Pembayaran, persiapan, pengiriman atau pengambilan, diperbarui secara langsung.",
+    "trackHelpTitle": "Pesanan tidak ditemukan?",
+    "trackHelpText": "Hubungi kami dengan nomor pesanan Anda dan kami akan membantu."
   },
   "auth": {
     "loginTitle": "Selamat datang kembali",

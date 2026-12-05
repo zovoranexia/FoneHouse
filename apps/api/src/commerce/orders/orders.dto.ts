@@ -8,10 +8,10 @@ const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? val
 type Status = (typeof ORDER_STATUSES)[number];
 
 export class TrackOrderDto {
-  @ApiProperty({ example: 'VNV-261124-7K2QX' })
+  @ApiProperty({ example: 'FH-261124-7K2QX' })
   @Transform(({ value }) => (typeof value === 'string' ? value.trim().toUpperCase() : value))
   @IsString()
-  @Matches(/^VNV-\d{6}-[A-Z0-9]{5}$/, { message: 'orderNumber looks like VNV-261124-7K2QX' })
+  @Matches(/^FH-\d{6}-[A-Z0-9]{5}$/, { message: 'orderNumber looks like FH-261124-7K2QX' })
   orderNumber!: string;
 
   @ApiProperty({ description: 'The e-mail address or phone number used at checkout' })

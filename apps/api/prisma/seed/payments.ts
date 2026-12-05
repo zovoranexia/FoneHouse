@@ -42,7 +42,7 @@ const PAYMENTS: PaymentSeed[] = [
         { bankName: 'BNU (Banco Nacional Ultramarino)', accountName: 'FoneHaus', accountNumber: PLACEHOLDER, branch: 'Dili' },
         { bankName: 'Bank Mandiri Timor-Leste', accountName: 'FoneHaus', accountNumber: PLACEHOLDER, branch: 'Dili' },
       ],
-      referenceHint: 'Use your order number (e.g. VNV-260315-7K2Q) as the transfer reference.',
+      referenceHint: 'Use your order number (e.g. FH-260315-7K2Q) as the transfer reference.',
     } satisfies BankTransferConfig,
   },
   {

@@ -112,7 +112,7 @@ export class CheckoutService {
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: DEFAULT_TIMEZONE, year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
     let suffix = '';
     for (let i = 0; i < 5; i++) suffix += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
-    return `VNV-${day}-${suffix}`;
+    return `FH-${day}-${suffix}`;
   }
 
   private async create(dto: CheckoutDto, principal: Principal | undefined, cartId: string, requestLocale: Locale, ctx: RequestContext): Promise<string> {
