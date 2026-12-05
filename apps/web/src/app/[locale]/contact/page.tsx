@@ -63,7 +63,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         {socialEntries(social).length > 0 && (
           <div className={`${card} sm:col-span-2 flex-col`}>
             <span className="text-sm text-muted-foreground">{tf('social')}</span>
-            <SocialList social={social} className="grid gap-3 sm:grid-cols-3 sm:space-y-0" />
+            <SocialList social={social} className="grid gap-3 sm:grid-cols-2 sm:space-y-0" />
           </div>
         )}
       </div>

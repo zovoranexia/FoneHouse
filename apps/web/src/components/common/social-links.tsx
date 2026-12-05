@@ -26,7 +26,7 @@ const ICON: Record<string, ComponentType<IconProps>> = {
 export const SOCIAL_LABEL: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X', linkedin: 'LinkedIn', pinterest: 'Pinterest' };
 
 /** Display order of the social networks. */
-export const SOCIAL_ORDER = ['instagram', 'tiktok', 'youtube', 'facebook', 'x', 'linkedin', 'pinterest'] as const;
+export const SOCIAL_ORDER = ['facebook', 'instagram', 'tiktok', 'youtube', 'x', 'linkedin', 'pinterest'] as const;
 
 /** "@handle" from a profile URL, e.g. https://www.instagram.com/fonehaustimor -> @fonehaustimor. */
 export function socialHandle(url: string): string {

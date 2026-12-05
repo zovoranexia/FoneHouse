@@ -64,10 +64,10 @@ const SETTINGS: SettingSeed[] = [
     group: 'social',
     isPublic: true,
     value: {
+      facebook: 'https://www.facebook.com/fonehaustimorlesteofficial',
       instagram: 'https://www.instagram.com/fonehaustimor',
       tiktok: 'https://www.tiktok.com/@fonehaustimorleste',
       youtube: 'https://www.youtube.com/@fonehaustimorleste',
-      facebook: '',
       x: '',
       pinterest: '',
       linkedin: '',
