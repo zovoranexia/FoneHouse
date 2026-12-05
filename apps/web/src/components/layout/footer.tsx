@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Logo } from '@/components/common/logo';
 import { PaymentLogo } from '@/components/common/payment-logo';
@@ -85,10 +85,16 @@ export async function Footer({ settings }: { settings: PublicSettings | null }) 
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <div className="container-shop flex flex-col items-center justify-between gap-4 py-5 text-xs text-muted-foreground md:flex-row">
-          <p>{t('rights', { year: new Date().getFullYear() })}</p>
-          <ul className="flex flex-wrap items-center justify-center gap-2" aria-label={t('paymentMethods')}>
+      <div className="container-shop pb-8">
+        <div className="relative flex flex-col items-center gap-4 overflow-hidden rounded-2xl bg-[linear-gradient(100deg,rgb(255_255_255/0.07),rgb(255_255_255/0.02))] px-5 py-4 ring-1 ring-inset ring-white/10 lg:flex-row lg:justify-between lg:gap-8">
+          <span aria-hidden className="pointer-events-none absolute -left-10 -top-16 size-44 rounded-full bg-[#4b53f0]/25 blur-3xl" />
+          <p className="relative flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider">
+            <span className="flex size-8 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
+              <ShieldCheck className="size-4 text-[#aab0ff]" aria-hidden />
+            </span>
+            {t('paymentMethods')}
+          </p>
+          <ul className="relative flex flex-wrap items-center justify-center gap-2.5 lg:justify-end" aria-label={t('paymentMethods')}>
             {(
               [
                 ['BANK_TRANSFER', t('bankTransfer')],
@@ -99,10 +105,16 @@ export async function Footer({ settings }: { settings: PublicSettings | null }) 
               ] as const
             ).map(([key, label]) => (
               <li key={key}>
-                <PaymentLogo method={key} label={label} />
+                <PaymentLogo method={key} label={label} onDark />
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <div className="container-shop flex flex-col items-center justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row">
+          <p>{t('rights', { year: new Date().getFullYear() })}</p>
           <ul className="flex items-center gap-4">
             <li><Link className={a} href="/support#privacy">{t('privacy')}</Link></li>
             <li><Link className={a} href="/support#terms">{t('terms')}</Link></li>
