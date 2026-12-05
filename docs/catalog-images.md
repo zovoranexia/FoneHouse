@@ -56,3 +56,6 @@ lifestyle photos. All hero pictures are 1400 x 1000 and shown in a rounded card 
 
 `hero-4` (Galaxy A17) and `hero-5` (Galaxy A37) were recoloured to the FoneHaus palette: the grey/white studio backdrop became the same white-to-lavender gradient as the studio heroes, the pastel rainbow rays of the A37 poster became logo-blue stripes (deep blue, bright blue, light blue, periwinkle) and the big pale OIS lettering of the A17 poster became brand blue. The A37 headline block was painted out again (the earlier fill had clipped the wrist). The blouse and hand were protected by hand-drawn exclusion lines, so check the edges near the collar if the pictures are shown very large.
 
+
+`hero-4` (Galaxy A17), second pass: the large OIS lettering is gone. The whole backdrop (white area and lettering) is replaced by a designed brand-blue background: white-to-lavender gradient, a soft diagonal light band, a large disc with thin concentric rings, a dot grid and three accent dots. Thin hair wisps that were mixed with the old white backdrop are re-mixed with the new one, so no white fringe shows. The phone is excluded from that step; check its rim if the picture is shown very large.
+
