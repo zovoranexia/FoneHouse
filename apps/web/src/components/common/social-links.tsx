@@ -87,3 +87,27 @@ export function SocialList({ social, className }: { social: Record<string, strin
     </ul>
   );
 }
+
+/** Large centred tiles (contact page): icon, network name and @handle, equal width, wrapping symmetrically. */
+export function SocialTiles({ social, className }: { social: Record<string, string> | undefined; className?: string }) {
+  const items = socialEntries(social);
+  if (items.length === 0) return null;
+  return (
+    <ul className={cn('flex flex-wrap justify-center gap-4', className)}>
+      {items.map(({ key, url, label }) => {
+        const Icon = ICON[key] ?? Globe;
+        return (
+          <li key={key} className="w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col items-center gap-2 rounded-2xl border border-border bg-card px-4 py-6 text-center transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-card">
+              <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:text-gold-light">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <span className="font-bold leading-tight">{label}</span>
+              <span className="max-w-full break-all text-xs text-muted-foreground">{socialHandle(url)}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

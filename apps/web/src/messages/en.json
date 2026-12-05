@@ -518,7 +518,10 @@
     "visit": "Visit our office",
     "hours": "Opening hours",
     "map": "Open in maps",
-    "orderHelp": "Questions about an order? Have your order number ready."
+    "orderHelp": "Questions about an order? Have your order number ready.",
+    "callNow": "Call now",
+    "writeUs": "Send e-mail",
+    "followText": "News, new arrivals and offers from FoneHaus."
   },
   "brandsPage": {
     "intro": "The brands we stock, all in one place."

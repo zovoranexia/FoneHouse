@@ -518,7 +518,10 @@
     "visit": "Visite o nosso escritório",
     "hours": "Horário",
     "map": "Abrir no mapa",
-    "orderHelp": "Dúvidas sobre uma encomenda? Tenha o número da encomenda à mão."
+    "orderHelp": "Dúvidas sobre uma encomenda? Tenha o número da encomenda à mão.",
+    "callNow": "Ligar agora",
+    "writeUs": "Enviar e-mail",
+    "followText": "Novidades, novos produtos e ofertas da FoneHaus."
   },
   "brandsPage": {
     "intro": "As marcas que temos, todas num só lugar."

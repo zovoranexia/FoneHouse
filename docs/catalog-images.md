@@ -53,3 +53,6 @@ lifestyle photos. All hero pictures are 1400 x 1000 and shown in a rounded card 
 
 `hero-6` is now the Samsung Galaxy A57 / A37 / A27 5G group photo (replacing the pink "AWESOME" photo): the Samsung logo, the lettering and the model line were rebuilt from the backdrop gradient (each column continued from a clean reference row, shifted by the vertical gradient) and the photo is cropped 7:5 with headroom.
 
+
+`hero-4` (Galaxy A17) and `hero-5` (Galaxy A37) were recoloured to the FoneHaus palette: the grey/white studio backdrop became the same white-to-lavender gradient as the studio heroes, the pastel rainbow rays of the A37 poster became logo-blue stripes (deep blue, bright blue, light blue, periwinkle) and the big pale OIS lettering of the A17 poster became brand blue. The A37 headline block was painted out again (the earlier fill had clipped the wrist). The blouse and hand were protected by hand-drawn exclusion lines, so check the edges near the collar if the pictures are shown very large.
+

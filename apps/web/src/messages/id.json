@@ -518,7 +518,10 @@
     "visit": "Kunjungi kantor kami",
     "hours": "Jam buka",
     "map": "Buka di peta",
-    "orderHelp": "Ada pertanyaan tentang pesanan? Siapkan nomor pesanan Anda."
+    "orderHelp": "Ada pertanyaan tentang pesanan? Siapkan nomor pesanan Anda.",
+    "callNow": "Hubungi sekarang",
+    "writeUs": "Kirim e-mail",
+    "followText": "Kabar, produk baru, dan penawaran dari FoneHaus."
   },
   "brandsPage": {
     "intro": "Merek yang kami sediakan, semuanya di satu tempat."

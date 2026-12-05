@@ -518,7 +518,10 @@
     "visit": "Vizita ami-nia eskritóriu",
     "hours": "Oras serbisu",
     "map": "Loke iha mapa",
-    "orderHelp": "Iha pergunta kona-ba enkomenda? Prepara ita-nia númeru enkomenda."
+    "orderHelp": "Iha pergunta kona-ba enkomenda? Prepara ita-nia númeru enkomenda.",
+    "callNow": "Telefone agora",
+    "writeUs": "Haruka e-mail",
+    "followText": "Notísia, sasán foun no ofertas husi FoneHaus."
   },
   "brandsPage": {
     "intro": "Marka sira ne'ebé ami iha, hotu iha fatin ida."
