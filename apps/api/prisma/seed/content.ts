@@ -106,16 +106,6 @@ const HEROES: HeroSeed[] = [
     ctaLabel: SHOP_NOW,
   },
   {
-    id: HERO_IDS[4],
-    file: 'hero-5.webp',
-    link: '/store?category=smartphones',
-    eyebrow: L('SAMSUNG GALAXY A37 5G', 'SAMSUNG GALAXY A37 5G', 'SAMSUNG GALAXY A37 5G', 'SAMSUNG GALAXY A37 5G'),
-    headline: L('MORE POWER.\nLESS LAG.', 'FORSA LIU TAN.\nLAG MENUS.', 'MAIS POTÊNCIA.\nMENOS LAG.', 'TENAGA LEBIH.\nLAG LEBIH SEDIKIT.'),
-    description: L('Performance for work, play and everything in between, in a lilac finish.', 'Dezempeñu ba servisu, halimar no buat hotu, ho kór lilás.', 'Desempenho para trabalho, diversão e tudo o resto, num acabamento lilás.', 'Performa untuk kerja, bermain, dan segalanya, dengan warna lilac.'),
-    features: [],
-    ctaLabel: SHOP_NOW,
-  },
-  {
     id: HERO_IDS[6],
     file: 'hero-6.webp',
     link: '/store?category=smartphones',
