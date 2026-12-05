@@ -42,7 +42,7 @@ export async function PromoCards({ tree }: { tree: CategoryData[] }) {
               </span>
               {cat.imageUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={cat.imageUrl} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-[48%] object-cover [mask-image:linear-gradient(90deg,transparent,#000_35%)]" />
+                <img src={cat.imageUrl} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-[64%] object-cover object-right [mask-image:linear-gradient(90deg,transparent_0%,rgb(0_0_0/0.06)_10%,rgb(0_0_0/0.22)_24%,rgb(0_0_0/0.48)_40%,rgb(0_0_0/0.75)_58%,rgb(0_0_0/0.93)_76%,#000_90%)]" />
               )}
             </Link>
           </li>
