@@ -65,7 +65,8 @@ const CATEGORIES: CategorySeed[] = [
 const BRANDS = [
   { slug: 'samsung', name: 'Samsung' },
   { slug: 'mintt', name: 'Mintt' },
-  { slug: 'redmi', name: 'Redmi' },
+  { slug: 'xiaomi', name: 'Xiaomi' },
+  { slug: 'apple', name: 'Apple' },
   { slug: 'jbl', name: 'JBL' },
   { slug: 'hoco', name: 'hoco' },
 ];
@@ -168,7 +169,7 @@ const PRODUCTS: ProductSeed[] = [
     tags: ['samsung', 'galaxy', 'a07s'],
   },
   {
-    slug: 'redmi-17', sku: 'FH-RDM-17', category: 'smartphones', brand: 'redmi', name: 'Redmi 17', isNew: true,
+    slug: 'redmi-17', sku: 'FH-RDM-17', category: 'smartphones', brand: 'xiaomi', name: 'Redmi 17', isNew: true,
     short: L('50MP AI camera and the first Redmi with a Dynamic RGB charging light.', 'Kámara AI 50MP no Redmi dahuluk ho naroman RGB dinámiku bainhira karega.', 'Câmara AI de 50MP e o primeiro Redmi com luz RGB dinâmica de carregamento.', 'Kamera AI 50MP dan Redmi pertama dengan lampu RGB dinamis saat mengisi daya.'),
     specs: [spec(SPEC.camera, '50MP AI camera'), spec(SPEC.charging, 'Dynamic RGB charging light'), spec(SPEC.software, 'Xiaomi HyperOS')],
     tags: ['redmi', 'xiaomi', 'hyperos'],
@@ -299,7 +300,7 @@ export async function seedCatalog(prisma: PrismaClient): Promise<Map<string, str
     const row = await prisma.brand.upsert({
       where: { slug: b.slug },
       update: {},
-      create: { slug: b.slug, name: b.name, logoUrl: file(`brands/${b.slug}.png`), sortOrder: brandSort++ },
+      create: { slug: b.slug, name: b.name, logoUrl: file(`brands/${b.slug}.png`) ?? file(`brands/${b.slug}.svg`), sortOrder: brandSort++ },
     });
     brandId.set(b.slug, row.id);
   }
