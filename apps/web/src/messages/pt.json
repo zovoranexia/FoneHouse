@@ -508,7 +508,10 @@
     "privacyTitle": "Privacidade",
     "privacyText": "Só recolhemos o necessário para cumprir a encomenda e apoiá-lo: nome, contactos, morada de entrega e histórico de encomendas. Não vendemos os seus dados. Pode pedir a eliminação da conta a qualquer momento.",
     "termsTitle": "Termos de serviço",
-    "termsText": "Ao encomendar aceita que os preços são em dólares americanos, que as encomendas só são confirmadas após a verificação do pagamento e que as encomendas por pagar são canceladas no fim do prazo. A disponibilidade e os preços podem mudar sem aviso até a encomenda ser confirmada."
+    "termsText": "Ao encomendar aceita que os preços são em dólares americanos, que as encomendas só são confirmadas após a verificação do pagamento e que as encomendas por pagar são canceladas no fim do prazo. A disponibilidade e os preços podem mudar sem aviso até a encomenda ser confirmada.",
+    "policiesTitle": "Envio, devoluções e políticas",
+    "helpTitle": "Ainda precisa de ajuda?",
+    "helpText": "A nossa equipa terá todo o gosto em ajudar com encomendas, produtos e pagamentos."
   },
   "contact": {
     "title": "Contacte-nos",

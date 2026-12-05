@@ -508,7 +508,10 @@
     "privacyTitle": "Privasi",
     "privacyText": "Kami hanya mengumpulkan yang diperlukan untuk memenuhi pesanan dan membantu Anda: nama, kontak, alamat pengiriman, dan riwayat pesanan. Kami tidak menjual data Anda. Anda dapat meminta penghapusan akun kapan saja.",
     "termsTitle": "Ketentuan layanan",
-    "termsText": "Dengan memesan, Anda setuju bahwa harga dalam dolar AS, pesanan dikonfirmasi hanya setelah pembayaran diverifikasi, dan pesanan yang belum dibayar dibatalkan saat batas waktu pembayaran berakhir. Ketersediaan dan harga dapat berubah tanpa pemberitahuan sampai pesanan dikonfirmasi."
+    "termsText": "Dengan memesan, Anda setuju bahwa harga dalam dolar AS, pesanan dikonfirmasi hanya setelah pembayaran diverifikasi, dan pesanan yang belum dibayar dibatalkan saat batas waktu pembayaran berakhir. Ketersediaan dan harga dapat berubah tanpa pemberitahuan sampai pesanan dikonfirmasi.",
+    "policiesTitle": "Pengiriman, pengembalian & kebijakan",
+    "helpTitle": "Masih butuh bantuan?",
+    "helpText": "Tim kami siap membantu soal pesanan, produk, dan pembayaran."
   },
   "contact": {
     "title": "Hubungi kami",

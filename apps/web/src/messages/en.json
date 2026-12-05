@@ -508,7 +508,10 @@
     "privacyTitle": "Privacy",
     "privacyText": "We only collect what we need to fulfil your order and support you: name, contact details, delivery address and order history. We do not sell your data. You can ask us to delete your account at any time.",
     "termsTitle": "Terms of service",
-    "termsText": "By ordering you agree that prices are in US dollars, that orders are confirmed only once payment is verified, and that unpaid orders are cancelled when their payment window ends. Product availability and prices may change without notice until an order is confirmed."
+    "termsText": "By ordering you agree that prices are in US dollars, that orders are confirmed only once payment is verified, and that unpaid orders are cancelled when their payment window ends. Product availability and prices may change without notice until an order is confirmed.",
+    "policiesTitle": "Shipping, returns & policies",
+    "helpTitle": "Still need help?",
+    "helpText": "Our team is happy to help with orders, products and payments."
   },
   "contact": {
     "title": "Contact us",
