@@ -50,3 +50,6 @@ Tools: Python 3 with PIL / numpy / scipy only (no AI model, nothing downloaded).
 studio slide has the same framing. The A07s floor remnants were removed; the Buds4 Pro was keyed from the text-free banner (its right stem had to be
 patched where the silver reflection matched the backdrop) and bleeds off the bottom edge like the source. `hero-4`, `hero-5`, `hero-6` are still crops of the
 lifestyle photos. All hero pictures are 1400 x 1000 and shown in a rounded card by `components/home/hero-slider.tsx`.
+
+`hero-6` is now the Samsung Galaxy A57 / A37 / A27 5G group photo (replacing the pink "AWESOME" photo): the Samsung logo, the lettering and the model line were rebuilt from the backdrop gradient (each column continued from a clean reference row, shifted by the vertical gradient) and the photo is cropped 7:5 with headroom.
+
