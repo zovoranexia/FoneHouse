@@ -59,3 +59,6 @@ lifestyle photos. All hero pictures are 1400 x 1000 and shown in a rounded card 
 
 `hero-4` (Galaxy A17), second pass: the large OIS lettering is gone. The whole backdrop (white area and lettering) is replaced by a designed brand-blue background: white-to-lavender gradient, a soft diagonal light band, a large disc with thin concentric rings, a dot grid and three accent dots. Thin hair wisps that were mixed with the old white backdrop are re-mixed with the new one, so no white fringe shows. The phone is excluded from that step; check its rim if the picture is shown very large.
 
+
+`hero-5` (Galaxy A37), second pass: the rainbow rays are replaced by the same designed backdrop as `hero-4` (lavender gradient, light diagonal band, large disc with concentric rings, dot grid, accent dots). Grey pockets (under the arm), the rays and their fringes and the picture edges are all part of the replaced backdrop; hair wisps are re-mixed with the new backdrop.
+
