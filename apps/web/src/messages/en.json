@@ -250,7 +250,10 @@
     "previous": "Previous",
     "next": "Next",
     "brandsTitle": "Shop by <gold>Brand</gold>",
-    "brandProducts": "View products"
+    "brandProducts": "View products",
+    "activeFilters": "Active filters",
+    "removeFilter": "Remove filter: {name}",
+    "showing": "Showing {from}–{to} of {total}"
   },
   "cart": {
     "title": "Your Cart",

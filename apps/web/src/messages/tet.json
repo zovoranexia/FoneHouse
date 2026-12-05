@@ -250,7 +250,10 @@
     "previous": "Anterior",
     "next": "Tuir mai",
     "brandsTitle": "Sosa tuir <gold>Marka</gold>",
-    "brandProducts": "Haree produtu"
+    "brandProducts": "Haree produtu",
+    "activeFilters": "Filtru ativu",
+    "removeFilter": "Hasai filtru: {name}",
+    "showing": "Hatudu {from}–{to} husi {total}"
   },
   "cart": {
     "title": "Ita-nia Karriñu",

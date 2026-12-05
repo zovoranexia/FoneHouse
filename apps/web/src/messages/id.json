@@ -250,7 +250,10 @@
     "previous": "Sebelumnya",
     "next": "Berikutnya",
     "brandsTitle": "Belanja per <gold>Merek</gold>",
-    "brandProducts": "Lihat produk"
+    "brandProducts": "Lihat produk",
+    "activeFilters": "Filter aktif",
+    "removeFilter": "Hapus filter: {name}",
+    "showing": "Menampilkan {from}–{to} dari {total}"
   },
   "cart": {
     "title": "Keranjang Anda",
