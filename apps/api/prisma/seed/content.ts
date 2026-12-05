@@ -116,16 +116,6 @@ const HEROES: HeroSeed[] = [
     ctaLabel: SHOP_NOW,
   },
   {
-    id: HERO_IDS[5],
-    file: 'hero-7.webp',
-    link: '/store?category=earbuds',
-    eyebrow: L('SAMSUNG GALAXY BUDS4 PRO', 'SAMSUNG GALAXY BUDS4 PRO', 'SAMSUNG GALAXY BUDS4 PRO', 'SAMSUNG GALAXY BUDS4 PRO'),
-    headline: L('PREMIUM SOUND.\nIN YOUR EARS.', 'SOM PREMIUM.\nIHA TILUN.', 'SOM PREMIUM.\nNOS OUVIDOS.', 'SUARA PREMIUM.\nDI TELINGAMU.'),
-    description: L('Galaxy Buds4 Pro: a brushed-metal design made for everyday listening.', 'Galaxy Buds4 Pro: dezeñu metál “brushed” ba rona loron-loron.', 'Galaxy Buds4 Pro: um design em metal escovado feito para ouvir todos os dias.', 'Galaxy Buds4 Pro: desain logam brushed untuk mendengarkan sehari-hari.'),
-    features: [],
-    ctaLabel: SHOP_NOW,
-  },
-  {
     id: HERO_IDS[6],
     file: 'hero-6.webp',
     link: '/store?category=smartphones',
