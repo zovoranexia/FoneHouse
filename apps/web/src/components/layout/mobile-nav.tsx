@@ -30,6 +30,7 @@ export function MobileNav({ categories }: { categories: CategoryData[] }) {
     ['/store?newArrival=true', t('newArrivals')],
     ['/brands', t('brands')],
     ['/store?category=accessories', t('accessories')],
+    ['/rewards', t('rewards')],
     ['/support', t('support')],
     ['/contact', t('contact')],
     ['/track-order', t('trackOrder')],

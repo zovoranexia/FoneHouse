@@ -86,6 +86,7 @@ export function MainNav({ categories }: { categories: CategoryData[] }) {
           {link('/store?newArrival=true', t('nav.newArrivals'))}
           {link('/brands', t('nav.brands'))}
           {link('/store?category=accessories', t('nav.accessories'))}
+          {link('/rewards', t('nav.rewards'), <span className="rounded bg-primary px-1.5 py-0.5 text-[9px] font-bold leading-none text-primary-foreground">NEW</span>)}
 
           <div className="relative" onMouseEnter={() => enter('support')} onMouseLeave={leave}>
             {menuButton('support', t('nav.support'), pathname.startsWith('/support'))}

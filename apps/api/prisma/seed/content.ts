@@ -15,6 +15,7 @@ const HERO_IDS = [
   '00000000-0000-7000-8000-00000000a005',
   '00000000-0000-7000-8000-00000000a006',
   '00000000-0000-7000-8000-00000000a007',
+  '00000000-0000-7000-8000-00000000a008',
 ] as const;
 const ANNOUNCEMENT_ID = '00000000-0000-7000-8000-00000000b001';
 
@@ -32,6 +33,7 @@ interface HeroSeed {
 }
 
 const SHOP_NOW = L('SHOP NOW', 'SOSA AGORA', 'COMPRAR AGORA', 'BELI SEKARANG');
+const JOIN_NOW = L('JOIN NOW', 'HATAMA AGORA', 'ADERIR AGORA', 'GABUNG SEKARANG');
 
 const HEROES: HeroSeed[] = [
   {
@@ -137,6 +139,24 @@ const HEROES: HeroSeed[] = [
     ),
     features: [],
     ctaLabel: SHOP_NOW,
+  },
+  {
+    id: HERO_IDS[7],
+    file: 'hero-8.webp',
+    link: '/rewards',
+    eyebrow: L('FONEHAUS REWARDS CLUB', 'FONEHAUS REWARDS CLUB', 'FONEHAUS REWARDS CLUB', 'FONEHAUS REWARDS CLUB'),
+    headline: L('SHOP MORE.\nGET REWARDED.', 'SOSA LIU TAN.\nHETAN REKOMPENSA.', 'COMPRE MAIS.\nSEJA RECOMPENSADO.', 'BELANJA LEBIH.\nDAPAT HADIAH.'),
+    description: L(
+      'Join the Rewards Club for free and enjoy member benefits every time you shop with us, in store or online.',
+      'Hatama ba Rewards Club ho gratuita no goza benefísiu membru bainhira sosa ho ami, iha loja ka online.',
+      'Adira gratuitamente ao Rewards Club e aproveite benefícios de membro sempre que comprar connosco, em loja ou online.',
+      'Gabung Rewards Club secara gratis dan nikmati manfaat anggota setiap berbelanja bersama kami, di toko maupun online.',
+    ),
+    features: [
+      { icon: 'gift', label: L('FREE', 'GRATUITA', 'GRÁTIS', 'GRATIS'), caption: L('To join', 'Atu hatama', 'Para aderir', 'Untuk bergabung') },
+      { icon: 'power', label: L('3 levels', 'Nivel 3', '3 níveis', '3 tingkat'), caption: L('Member, Plus, Elite', 'Membru, Plus, Elite', 'Membro, Plus, Elite', 'Member, Plus, Elite') },
+    ],
+    ctaLabel: JOIN_NOW,
   },
 ];
 
