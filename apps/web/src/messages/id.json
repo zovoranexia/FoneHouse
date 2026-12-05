@@ -453,7 +453,14 @@
     "verifyInvalid": "Tautan konfirmasi ini tidak valid atau sudah kedaluwarsa.",
     "verifyHint": "Masukkan kata sandi yang Anda pilih saat mendaftar untuk menyelesaikan konfirmasi alamat.",
     "verifyConfirm": "Konfirmasi dan masuk",
-    "verifyWrongPassword": "Itu bukan kata sandi yang Anda pilih saat mendaftar. Coba lagi."
+    "verifyWrongPassword": "Itu bukan kata sandi yang Anda pilih saat mendaftar. Coba lagi.",
+    "panelTitle": "Selamat datang di FoneHaus",
+    "panelText": "Lebih banyak ponsel. Lebih banyak pilihan. Akun Anda menyimpan semuanya di satu tempat.",
+    "benefit1": "Lacak semua pesanan",
+    "benefit2": "Simpan favorit Anda",
+    "benefit3": "Checkout lebih cepat",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi"
   },
   "account": {
     "title": "Akun Saya",

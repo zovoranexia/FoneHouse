@@ -453,7 +453,14 @@
     "verifyInvalid": "Esta ligação de confirmação é inválida ou expirou.",
     "verifyHint": "Introduza a palavra-passe que escolheu ao registar-se para concluir a confirmação do endereço.",
     "verifyConfirm": "Confirmar e iniciar sessão",
-    "verifyWrongPassword": "Essa não é a palavra-passe que escolheu ao registar-se. Tente novamente."
+    "verifyWrongPassword": "Essa não é a palavra-passe que escolheu ao registar-se. Tente novamente.",
+    "panelTitle": "Bem-vindo à FoneHaus",
+    "panelText": "Mais telemóveis. Mais escolha. A sua conta guarda tudo num só lugar.",
+    "benefit1": "Acompanhe todas as encomendas",
+    "benefit2": "Guarde os seus favoritos",
+    "benefit3": "Pagamento mais rápido",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Ocultar palavra-passe"
   },
   "account": {
     "title": "A Minha Conta",

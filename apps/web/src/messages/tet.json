@@ -453,7 +453,14 @@
     "verifyInvalid": "Liña konfirmasaun ne'e la válidu ka expira ona.",
     "verifyHint": "Hatama password neʼebé ita hili bainhira rejista atu remata konfirma ita-nia enderesu.",
     "verifyConfirm": "Konfirma no tama",
-    "verifyWrongPassword": "Ida ne'e la'ós password neʼebé ita hili bainhira rejista. Koko fali."
+    "verifyWrongPassword": "Ida ne'e la'ós password neʼebé ita hili bainhira rejista. Koko fali.",
+    "panelTitle": "Bemvindu ba FoneHaus",
+    "panelText": "Telemóvel liu tan. Eskolla liu tan. Ita-nia konta rai buat hotu iha fatin ida.",
+    "benefit1": "Tuir enkomenda hotu",
+    "benefit2": "Rai ita-nia favoritu",
+    "benefit3": "Pagamentu lalais liu",
+    "showPassword": "Hatudu password",
+    "hidePassword": "Subar password"
   },
   "account": {
     "title": "Ha'u-nia Konta",

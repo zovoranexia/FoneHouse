@@ -453,7 +453,14 @@
     "verifyInvalid": "This confirmation link is invalid or has expired.",
     "verifyHint": "Enter the password you chose when you registered to finish confirming your address.",
     "verifyConfirm": "Confirm and sign in",
-    "verifyWrongPassword": "That is not the password you chose when you registered. Try again."
+    "verifyWrongPassword": "That is not the password you chose when you registered. Try again.",
+    "panelTitle": "Welcome to FoneHaus",
+    "panelText": "More phones. More choice. Your account keeps everything in one place.",
+    "benefit1": "Track every order",
+    "benefit2": "Save your favourites",
+    "benefit3": "Faster checkout",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "account": {
     "title": "My Account",
