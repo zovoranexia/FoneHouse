@@ -1,0 +1,29 @@
+{
+  "name": "fonehaus-shop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FoneHaus e-commerce platform (shop.fonehaus.tl)",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f postgres redis",
+    "db:generate": "pnpm --filter @fonehaus/api db:generate",
+    "db:migrate": "pnpm --filter @fonehaus/api db:migrate",
+    "db:deploy": "pnpm --filter @fonehaus/api db:deploy",
+    "db:seed": "pnpm --filter @fonehaus/shared build && pnpm --filter @fonehaus/api db:seed",
+    "db:reset": "pnpm --filter @fonehaus/shared build && pnpm --filter @fonehaus/api db:reset",
+    "db:studio": "pnpm --filter @fonehaus/api db:studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.3"
+  }
+}

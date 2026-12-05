@@ -1,0 +1,452 @@
+{
+  "generatedBy": "image pipeline (PIL/numpy/scipy)",
+  "products": [
+    {
+      "slug": "mintt-niu-2",
+      "name": "Mintt NIU 2",
+      "brand": "Mintt",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/mintt-niu-2/main.webp",
+      "gallery": [
+        "products/mintt-niu-2/gallery-1.webp"
+      ],
+      "posterPriceUsd": 115,
+      "posterFacts": [
+        "8GB RAM (4GB RAM + 4GB virtual)",
+        "64GB storage"
+      ],
+      "notes": "main = crop of the phone pair; the poster's RAM / price badges overlap the phones so they stay in the crop"
+    },
+    {
+      "slug": "mintt-p26",
+      "name": "Mintt P26",
+      "brand": "Mintt",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/mintt-p26/main.webp",
+      "gallery": [
+        "products/mintt-p26/gallery-1.webp"
+      ],
+      "posterPriceUsd": 104,
+      "posterFacts": [
+        "6GB RAM (3GB RAM + 3GB virtual)",
+        "32GB storage"
+      ],
+      "notes": "main = crop of the phone pair; the poster's RAM / price badges overlap the phones so they stay in the crop"
+    },
+    {
+      "slug": "mintt-m6-se",
+      "name": "Mintt M6 SE",
+      "brand": "Mintt",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/mintt-m6-se/main.webp",
+      "gallery": [
+        "products/mintt-m6-se/gallery-1.webp"
+      ],
+      "posterPriceUsd": 99,
+      "posterFacts": [
+        "3GB RAM",
+        "32GB storage",
+        "New"
+      ],
+      "notes": "main = crop of the phone pair; the poster's RAM / price badges overlap the phones so they stay in the crop"
+    },
+    {
+      "slug": "mintt-rival-4",
+      "name": "Mintt Rival 4",
+      "brand": "Mintt",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/mintt-rival-4/main.webp",
+      "gallery": [
+        "products/mintt-rival-4/gallery-1.webp"
+      ],
+      "posterPriceUsd": 133,
+      "posterFacts": [
+        "8GB RAM (4GB RAM + 4GB virtual)",
+        "128GB storage",
+        "New"
+      ],
+      "notes": "main = crop of the phone pair; the poster's RAM / price badges overlap the phones so they stay in the crop"
+    },
+    {
+      "slug": "samsung-galaxy-a27-5g",
+      "name": "Samsung Galaxy A27 5G",
+      "brand": "Samsung",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/samsung-galaxy-a27-5g/main.webp",
+      "gallery": [
+        "products/samsung-galaxy-a27-5g/gallery-1.webp",
+        "products/samsung-galaxy-a27-5g/gallery-2.webp",
+        "products/samsung-galaxy-a27-5g/gallery-3.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "IP64 water and dust resistance",
+        "Colours shown: pink, navy blue, black"
+      ],
+      "notes": "main = square crop of the three-colour lifestyle poster (25); gallery has the IP64 and grey-studio posters"
+    },
+    {
+      "slug": "samsung-galaxy-a07s",
+      "name": "Samsung Galaxy A07s",
+      "brand": "Samsung",
+      "category": "smartphones",
+      "mainMode": "cutout",
+      "main": "products/samsung-galaxy-a07s/main.webp",
+      "gallery": [
+        "products/samsung-galaxy-a07s/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "6.7\" HD+ TFT, 90Hz",
+        "One UI 8 | Android 16",
+        "Upgrade 6 generations, update 6 years",
+        "IP54 water and dust resistant",
+        "6nm MediaTek Helio G99+ processor",
+        "Colours shown: lavender, green, black"
+      ],
+      "notes": "main = keyed cut-out of the phone row from the white infographic poster"
+    },
+    {
+      "slug": "samsung-galaxy-a17-5g",
+      "name": "Samsung Galaxy A17 5G",
+      "brand": "Samsung",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/samsung-galaxy-a17-5g/main.webp",
+      "gallery": [
+        "products/samsung-galaxy-a17-5g/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "OIS: steady video and brighter night photos",
+        "Colour shown: blue"
+      ],
+      "notes": "main = square crop (Samsung / FoneHaus / title / credit excluded); gallery = full poster, which still carries the ESTEFANIA credit"
+    },
+    {
+      "slug": "samsung-galaxy-a37-5g",
+      "name": "Samsung Galaxy A37 5G",
+      "brand": "Samsung",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/samsung-galaxy-a37-5g/main.webp",
+      "gallery": [
+        "products/samsung-galaxy-a37-5g/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Performance with more power, less lag",
+        "Colour shown: light violet"
+      ],
+      "notes": "main = crop of the phone in hand starting below the chin (the title text sits beside the face); the Nadia Ly Vall credit is painted out of the rays in the main image; gallery = full poster WITH the credit"
+    },
+    {
+      "slug": "redmi-17",
+      "name": "Redmi 17",
+      "brand": "Xiaomi",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/redmi-17/main.webp",
+      "gallery": [
+        "products/redmi-17/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "50MP AI camera",
+        "Dynamic RGB charging light",
+        "Xiaomi HyperOS",
+        "Mi Turbo Charge"
+      ],
+      "notes": "main = full-bleed square crop of the diagonal phones (title, logos and footer cropped away)"
+    },
+    {
+      "slug": "jbl-charge-essential-3-se",
+      "name": "JBL Charge Essential 3 SE",
+      "brand": "JBL",
+      "category": "speakers",
+      "mainMode": "cutout",
+      "main": "products/jbl-charge-essential-3-se/main.webp",
+      "gallery": [
+        "products/jbl-charge-essential-3-se/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Bold JBL Sound",
+        "Portable speaker"
+      ],
+      "notes": "main = hue-keyed cut-out (speaker lifted off the teal photo); small source, upscaled ~2x"
+    },
+    {
+      "slug": "jbl-flip-essential-3-se",
+      "name": "JBL Flip Essential 3 SE",
+      "brand": "JBL",
+      "category": "speakers",
+      "mainMode": "crop",
+      "main": "products/jbl-flip-essential-3-se/main.webp",
+      "gallery": [
+        "products/jbl-flip-essential-3-se/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Portable speaker"
+      ],
+      "notes": "main = crop of the speaker on its photographic backdrop, padded with a blurred copy of the photo"
+    },
+    {
+      "slug": "jbl-live-beam-4",
+      "name": "JBL Live Beam 4",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "cutout",
+      "main": "products/jbl-live-beam-4/main.webp",
+      "gallery": [
+        "products/jbl-live-beam-4/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "True wireless earbuds with a smart charging case with display"
+      ],
+      "notes": "main = keyed cut-out; small source (590 px poster) upscaled ~2.5x"
+    },
+    {
+      "slug": "jbl-live-680nc",
+      "name": "JBL Live 680NC",
+      "brand": "JBL",
+      "category": "headphones",
+      "mainMode": "cutout",
+      "main": "products/jbl-live-680nc/main.webp",
+      "gallery": [
+        "products/jbl-live-680nc/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "On-ear wireless headphones"
+      ],
+      "notes": "main = keyed cut-out"
+    },
+    {
+      "slug": "jbl-partybox-330",
+      "name": "JBL PartyBox 330",
+      "brand": "JBL",
+      "category": "speakers",
+      "mainMode": "cutout",
+      "main": "products/jbl-partybox-330/main.webp",
+      "gallery": [
+        "products/jbl-partybox-330/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Party speaker with light show",
+        "Trolley handle and wheels"
+      ],
+      "notes": "main = keyed cut-out"
+    },
+    {
+      "slug": "jbl-partybox-on-the-go-2-plus",
+      "name": "JBL PartyBox On-The-Go 2 Plus",
+      "brand": "JBL",
+      "category": "speakers",
+      "mainMode": "cutout",
+      "main": "products/jbl-partybox-on-the-go-2-plus/main.webp",
+      "gallery": [
+        "products/jbl-partybox-on-the-go-2-plus/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Party speaker with light show",
+        "Two wireless microphones shown"
+      ],
+      "notes": "main = keyed cut-out including the two microphones"
+    },
+    {
+      "slug": "jbl-sense-lite",
+      "name": "JBL Sense Lite",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/jbl-sense-lite/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 110,
+      "posterFacts": [
+        "Open-ear true wireless earbuds"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "jbl-soundgear-clips",
+      "name": "JBL Soundgear Clips",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/jbl-soundgear-clips/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 129,
+      "posterFacts": [
+        "Clip-on open-ear true wireless earbuds"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "jbl-sense-pro",
+      "name": "JBL Sense Pro",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/jbl-sense-pro/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 159,
+      "posterFacts": [
+        "Open-ear true wireless earbuds"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "jbl-endurance-pace",
+      "name": "JBL Endurance Pace",
+      "brand": "JBL",
+      "category": "headphones",
+      "mainMode": "crop",
+      "main": "products/jbl-endurance-pace/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 89,
+      "posterFacts": [
+        "Open-ear wireless sport headphones"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "jbl-endurance-peak-4",
+      "name": "JBL Endurance Peak 4",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/jbl-endurance-peak-4/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 129,
+      "posterFacts": [
+        "True wireless sport earbuds"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "jbl-endurance-zone",
+      "name": "JBL Endurance Zone",
+      "brand": "JBL",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/jbl-endurance-zone/main.webp",
+      "gallery": [],
+      "posterPriceUsd": 129,
+      "posterFacts": [
+        "True wireless sport earbuds"
+      ],
+      "notes": "main = crop of the product pair from the 1081 px gift-ideas collage (no other source image) - LOW RESOLUTION, upscaled ~3x with sharpening; shared collage: products/_shared/jbl-gift-ideas.webp"
+    },
+    {
+      "slug": "hoco-hx602-foldable-fan",
+      "name": "hoco. HX602 Transparent Foldable Fan",
+      "brand": "hoco",
+      "category": "accessories",
+      "mainMode": "crop",
+      "main": "products/hoco-hx602-foldable-fan/main.webp",
+      "gallery": [
+        "products/hoco-hx602-foldable-fan/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Transparent foldable portable fan"
+      ],
+      "notes": "main = square crop of the two fans on the snow/sky photo (wordmark, caption and NWTL|FoneHaus bar cropped away)"
+    },
+    {
+      "slug": "hoco-y41-smart-watch",
+      "name": "hoco. Y41 Smart Watch (call version)",
+      "brand": "hoco",
+      "category": "wearables",
+      "mainMode": "crop",
+      "main": "products/hoco-y41-smart-watch/main.webp",
+      "gallery": [
+        "products/hoco-y41-smart-watch/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "Smart watch, call version"
+      ],
+      "notes": "main = crop of the watch on the water photo, padded top and bottom with the photo's own backdrop; gallery has the hoco. wordmark"
+    },
+    {
+      "slug": "hoco-eq2-earbuds",
+      "name": "hoco. EQ2 Thought True Wireless BT Headset",
+      "brand": "hoco",
+      "category": "earbuds",
+      "mainMode": "cutout",
+      "main": "products/hoco-eq2-earbuds/main.webp",
+      "gallery": [
+        "products/hoco-eq2-earbuds/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "True wireless Bluetooth earbuds with charging case",
+        "App support"
+      ],
+      "notes": "main = keyed cut-out from the white backdrop"
+    },
+    {
+      "slug": "samsung-galaxy-buds4-pro",
+      "name": "Samsung Galaxy Buds4 Pro",
+      "brand": "Samsung",
+      "category": "earbuds",
+      "mainMode": "crop",
+      "main": "products/samsung-galaxy-buds4-pro/main.webp",
+      "gallery": [
+        "products/samsung-galaxy-buds4-pro/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "posterFacts": [
+        "True wireless earbuds"
+      ],
+      "notes": "main = tight crop of the buds on the soft grey-lavender gradient; Samsung / FoneHaus / model-name text painted out of the gradient (also in the gallery banner)"
+    }
+  ],
+  "brands": {
+    "jbl": "brands/jbl.png",
+    "mintt": "brands/mintt.png",
+    "samsung": "brands/samsung.png",
+    "xiaomi": "brands/xiaomi.png",
+    "hoco": "brands/hoco.png"
+  },
+  "categories": {
+    "smartphones": "categories/smartphones.webp",
+    "speakers": "categories/speakers.webp",
+    "earbuds": "categories/earbuds.webp",
+    "headphones": "categories/headphones.webp",
+    "wearables": "categories/wearables.webp",
+    "accessories": "categories/accessories.webp"
+  },
+  "hero": [
+    "hero/hero-1.webp",
+    "hero/hero-2.webp",
+    "hero/hero-3.webp",
+    "hero/hero-4.webp",
+    "hero/hero-5.webp",
+    "hero/hero-6.webp",
+    "hero/hero-7.webp"
+  ],
+  "logo": {
+    "square": "logo/fonehaus-square.png",
+    "round": "logo/fonehaus-round.png",
+    "favicons": [
+      "logo/favicon-32.png",
+      "logo/favicon-180.png",
+      "logo/favicon-512.png"
+    ]
+  },
+  "shared": [
+    "products/_shared/jbl-gift-ideas.webp"
+  ]
+}

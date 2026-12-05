@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+/* Dark mode is a class on <html> (next-themes), not the OS media query, so the toggle always wins. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────── FoneHaus design tokens ─────────────────────────────
+   Palette taken from the FoneHaus logo: royal blue on white. Light by default (white pages, clean white header), deep navy
+   top strip and footer. The "gold" token names are kept for the accent so every component re-themes at once. */
+:root {
+  --background: #ffffff;
+  --foreground: #0b1034;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --muted: #f2f4ff;
+  --muted-foreground: #575f86;
+  --border: #e3e6f6;
+  --input: #c9cfe8;
+  --ring: #2127b0;
+
+  --primary: #2127b0; /* logo blue: solid buttons / links */
+  --primary-hover: #181c8f;
+  --primary-foreground: #ffffff;
+  --gold: #2f36c7; /* accent (blue) */
+  --gold-light: #a9afff;
+  --gold-deep: #161a85;
+  --steel: #64748b;
+  --steel-light: #cbd5e1;
+
+  --promo: #dc2626;
+  --promo-foreground: #ffffff;
+  --success: #16a34a;
+  --warning: #b45309;
+
+  --header: #ffffff;
+  --utility: #080c3d;
+  --nav: #ffffff;
+  --footer: #080c3d;
+  --hero-from: #ffffff;
+  --hero-to: #e9ecff;
+  --flash-from: #0a0e45;
+  --flash-to: #1d2399;
+  --flash-foreground: #ffffff;
+  --shadow: 0 1px 2px rgb(11 16 52 / 0.06), 0 6px 20px rgb(11 16 52 / 0.08);
+}
+
+.dark {
+  --background: #070a22;
+  --foreground: #f5f6ff;
+  --card: #0e1334;
+  --elevated: #141a45;
+  --muted: #141a45;
+  --muted-foreground: #9ea6d0;
+  --border: #232a5c;
+  --input: #2c3470;
+  --ring: #6b73ff;
+
+  --primary: #4b53f0;
+  --primary-hover: #6b73ff;
+  --primary-foreground: #ffffff;
+  --gold: #6b73ff;
+  --gold-light: #b3b8ff;
+  --gold-deep: #9aa2ff;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --header: #070a22;
+  --utility: #050719;
+  --nav: #0b1030;
+  --footer: #0b1030;
+  --hero-from: #070a22;
+  --hero-to: #0e1334;
+  --flash-from: #0e1334;
+  --flash-to: #1b2196;
+  --flash-foreground: #f5f6ff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Navy surfaces (top strip, footer) in the light theme: their text and lines flip to light. Anything that must stay a normal
+   light surface inside them (the newsletter field, payment tiles) carries "on-light". */
+:root:not(.dark) .on-navy {
+  --foreground: #ffffff;
+  --muted-foreground: #b9c0e8;
+  --border: rgb(255 255 255 / 0.14);
+  --muted: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.3);
+  /* inherited text without its own colour class (headings, icon buttons) must follow the remapped token too */
+  color: var(--foreground);
+}
+:root:not(.dark) .on-navy .on-light {
+  --foreground: #0b1034;
+  --muted-foreground: #575f86;
+  --border: #e3e6f6;
+  --muted: #f2f4ff;
+  --input: #c9cfe8;
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --color-steel: var(--steel);
+  --color-promo: var(--promo);
+  --color-promo-foreground: var(--promo-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-header: var(--header);
+  --color-utility: var(--utility);
+  --color-nav: var(--nav);
+  --color-footer: var(--footer);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: var(--shadow);
+  --breakpoint-3xl: 1760px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--gold) 40%, transparent);
+  }
+  /* The theme switch should feel instant, not crossfade every element. */
+  .no-transitions * {
+    transition: none !important;
+  }
+}
+
+@layer components {
+  .container-shop {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-shop {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .bg-flash {
+    background-image: radial-gradient(60% 140% at 100% 0%, rgb(107 115 255 / 0.45), transparent 60%), linear-gradient(110deg, var(--flash-from), var(--flash-to));
+  }
+  .dark .bg-flash {
+    border: 1px solid rgb(107 115 255 / 0.35);
+  }
+  .gold-ring {
+    box-shadow: inset 0 0 0 1px rgb(47 54 199 / 0.3);
+  }
+  .dark .featured-card {
+    border-color: rgb(107 115 255 / 0.35);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted), color-mix(in srgb, var(--muted) 60%, var(--border)), var(--muted));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Hide scrollbars on horizontal rails (filter pills, mobile nav) without losing scrolling. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printable order slips / receipts rendered inside the app (the API's own documents have their own CSS). */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Brand accent gradient (logo blue) — the signature button/banner surface. Declared with @utility so dark:/hover: variants apply. */
+@utility bg-gold-gradient {
+  background-image: linear-gradient(135deg, #4b53f0 0%, #2127b0 55%, #181c8f 100%);
+}
+@utility text-gold-gradient {
+  background-image: linear-gradient(135deg, #4b53f0, #2127b0 60%, #181c8f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gold-gradient {
+  background-image: linear-gradient(135deg, #b3b8ff, #6b73ff 60%, #4b53f0);
+}

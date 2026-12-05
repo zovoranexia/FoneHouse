@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.next/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# environment (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# runtime data
+/uploads/
+/apps/api/uploads/
+*.log
+
+# editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# working copies from the image clean-up (the finished pictures live in apps/web/public/catalog/)
+/assets/
+
+# deployment runtime data (certificates, backups)
+infra/certbot/conf/
+infra/certbot/www/
+backups/

@@ -1,0 +1,18 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.claude
+.turbo
+**/.env
+**/.env.*
+!.env.example
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+uploads
+apps/api/uploads
+apps/web/public/seed
+infra/certbot
+*.log
+README.md

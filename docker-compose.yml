@@ -1,0 +1,240 @@
+# FoneHaus — shop.fonehaus.tl
+#
+# Local development (infrastructure only — run api/web on the host with `pnpm dev`):
+#   cp .env.example .env
+#   docker compose up -d postgres redis
+#
+# Full stack on the Ubuntu VPS (see DEPLOYMENT.md): builds the images, applies migrations, starts
+# api, web, nginx and the certificate renewer:
+#   docker compose --profile app up -d --build
+#
+# Compose reads variables from ./.env automatically.
+
+name: fonehaus-shop
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fonehaus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-fonehaus_shop}
+      TZ: ${TZ:-Asia/Dili}
+      PGTZ: UTC
+    command:
+      - postgres
+      - -c
+      - timezone=UTC # timestamps are stored in UTC; the apps render Asia/Dili
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - log_min_duration_statement=500
+    ports:
+      # Bound to loopback only — never expose the database publicly.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    # volatile-lru: only keys with a TTL (cache) are evictable, so refresh-token
+    # blacklist entries and rate-limit counters are never dropped silently.
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-lru
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+    logging: *default-logging
+
+  # ── Application services (profile "app") ───────────────────────────────────
+  # One-shot job: applies pending database migrations, then exits. The API waits for it.
+  # Seed on first deploy:   docker compose --profile app run --rm migrate ./node_modules/.bin/prisma db seed
+  migrate:
+    profiles: ["app"]
+    image: fonehaus/api:${APP_VERSION:-latest}
+    build: &api-build
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: "no"
+    command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fonehaus}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-fonehaus_shop}?schema=public
+      # Only read by `prisma db seed`
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@fonehaus.tl}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_ADMIN_RESET_PASSWORD: ${SEED_ADMIN_RESET_PASSWORD:-}
+      SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA_PROD:-false}
+      SEED_SYNC_ROLES: ${SEED_SYNC_ROLES:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+    logging: *default-logging
+
+  api:
+    profiles: ["app"]
+    image: fonehaus/api:${APP_VERSION:-latest}
+    build: *api-build
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: ${TZ:-Asia/Dili}
+      API_PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fonehaus}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-fonehaus_shop}?schema=public
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      WEB_URL: ${WEB_URL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      TRUST_PROXY: "true"
+      ENABLE_SWAGGER: "false"
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-30d}
+      LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-5}
+      LOGIN_LOCK_MINUTES: ${LOGIN_LOCK_MINUTES:-15}
+      PAYMENT_SECRETS_KEY: ${PAYMENT_SECRETS_KEY:-}
+      UPLOAD_DIR: /app/uploads
+      UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-8}
+      UPLOAD_PUBLIC_URL: /uploads
+      DISABLE_JOBS: ${DISABLE_JOBS:-}
+      REQUIRE_EMAIL_VERIFICATION: ${REQUIRE_EMAIL_VERIFICATION:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      PAYPAL_ENV: ${PAYPAL_ENV:-sandbox}
+      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
+      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
+      PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    expose:
+      - "4000"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend, frontend]
+    logging: *default-logging
+
+  web:
+    profiles: ["app"]
+    image: fonehaus/web:${APP_VERSION:-latest}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://shop.fonehaus.tl}
+        API_INTERNAL_URL: http://api:4000
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: ${TZ:-Asia/Dili}
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      API_INTERNAL_URL: http://api:4000
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/web/.next/cache
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [frontend]
+    logging: *default-logging
+
+  nginx:
+    profiles: ["app"]
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    environment:
+      SHOP_DOMAIN: ${SHOP_DOMAIN:-shop.fonehaus.tl}
+      # Only substitute our own variable; nginx's $host, $scheme … must stay untouched.
+      NGINX_ENVSUBST_FILTER: SHOP_
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/nginx/proxy.conf:/etc/nginx/snippets/proxy.conf:ro
+      - ./infra/nginx/templates:/etc/nginx/templates:ro
+      - ./infra/certbot/www:/var/www/certbot:ro
+      - ./infra/certbot/conf:/etc/letsencrypt:ro
+      - uploads:/var/www/uploads:ro # public/ is served straight from disk; private/ (payment receipts) is never mapped
+    # Reload every 6 hours so renewed certificates are picked up without a restart.
+    # (the image only renders templates/ when its entrypoint is started with `nginx` as the first word, hence the explicit call)
+    command: ["/bin/sh", "-c", "rm -f /etc/nginx/conf.d/default.conf; (while :; do sleep 6h; nginx -s reload; done) & exec /docker-entrypoint.sh nginx -g \"daemon off;\""]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8081/nginx-health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks: [frontend]
+    logging: *default-logging
+
+  # Renews the Let's Encrypt certificate twice a day (it only acts when expiry is near).
+  # First issue: infra/scripts/init-letsencrypt.sh
+  certbot:
+    profiles: ["app"]
+    image: certbot/certbot:latest
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
+    volumes:
+      - ./infra/certbot/www:/var/www/certbot
+      - ./infra/certbot/conf:/etc/letsencrypt
+    networks: [frontend]
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+
+networks:
+  # backend: database/cache, reachable only by the containers attached to it (never published).
+  backend:
+  frontend:

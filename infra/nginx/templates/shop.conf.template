@@ -1,0 +1,135 @@
+# shop.fonehaus.tl — reverse proxy. ${SHOP_DOMAIN} is substituted by the nginx image from the container environment.
+#
+#   /api/*      → NestJS API
+#   /uploads/*  → public uploads served from disk (the private/ folder with payment receipts is never mapped)
+#   everything else (storefront, /admin) → Next.js
+
+# Containers get new addresses on every deploy. Upstreams written as variables are resolved at request time through Docker's
+# embedded DNS, so nginx never keeps talking to an address that no longer exists (a plain `upstream` block resolves once, at start).
+resolver 127.0.0.11 valid=10s ipv6=off;
+resolver_timeout 5s;
+map $host $web_upstream { default http://web:3000; }
+map $host $api_upstream { default http://api:4000; }
+
+# Container health probe (loopback only inside the container, never published).
+server {
+  listen 127.0.0.1:8081;
+  access_log off;
+  location = /nginx-health {
+    return 200 "ok
+";
+  }
+}
+
+# Anything addressed to another host name (or to the bare IP) is refused.
+server {
+  listen 80 default_server;
+  listen [::]:80 default_server;
+  server_name _;
+  return 444;
+}
+
+server {
+  listen 443 ssl default_server;
+  listen [::]:443 ssl default_server;
+  server_name _;
+  ssl_reject_handshake on;
+}
+
+# Plain HTTP: certificate challenges, then redirect everything to HTTPS.
+server {
+  listen 80;
+  listen [::]:80;
+  server_name ${SHOP_DOMAIN};
+
+  location /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+  }
+
+  location / {
+    return 301 https://$host$request_uri;
+  }
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name ${SHOP_DOMAIN};
+
+  ssl_certificate     /etc/letsencrypt/live/${SHOP_DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${SHOP_DOMAIN}/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_prefer_server_ciphers off;
+  ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+  ssl_session_cache shared:SSL:10m;
+  ssl_session_timeout 1d;
+  ssl_session_tickets off;
+  ssl_stapling on;
+  ssl_stapling_verify on;
+
+  # HSTS is also repeated in the locations below that define their own add_header.
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+  limit_conn perip 40;
+
+  # Never serve dotfiles (.env, .git, …) even if something odd ends up in a mounted folder.
+  location ~ /\.(?!well-known) {
+    deny all;
+    return 404;
+  }
+
+  # Swagger is off in production; make sure it cannot be reached even if someone switches it on.
+  location ^~ /api/docs {
+    return 404;
+  }
+
+  # Endpoints that can be used to guess credentials or send e-mail: a tight bucket on top of the API's own limiter.
+  # (/api/auth/refresh runs on every page load and stays in the general bucket.)
+  location ~ ^/api/auth/(login|register|forgot-password|reset-password|verify-email|resend-verification|change-password)$ {
+    limit_req zone=auth burst=10 nodelay;
+    proxy_pass $api_upstream;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  # (No ^~ here: a ^~ prefix would stop nginx from ever trying the stricter regex location above.)
+  location /api/ {
+    limit_req zone=api burst=60 nodelay;
+    proxy_pass $api_upstream;
+    include /etc/nginx/snippets/proxy.conf;
+    client_max_body_size 10m;
+  }
+
+  location ^~ /uploads/ {
+    alias /var/www/uploads/public/;
+    autoindex off;
+    access_log off;
+    expires 7d;
+    add_header Cache-Control "public, max-age=604800, immutable";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" always;
+    add_header Cross-Origin-Resource-Policy "cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    try_files $uri =404;
+  }
+
+  # Backoffice. To restrict it to the office network, uncomment and set your address range:
+  # location ^~ /admin {
+  #   allow 203.0.113.0/24;
+  #   deny all;
+  #   proxy_pass $web_upstream;
+  #   include /etc/nginx/snippets/proxy.conf;
+  # }
+
+  location = /healthz {
+    access_log off;
+    proxy_pass $web_upstream;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location / {
+    limit_req zone=pages burst=100 nodelay;
+    proxy_pass $web_upstream;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+}

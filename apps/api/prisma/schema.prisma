@@ -1,0 +1,997 @@
+// FoneHaus — shop.fonehaus.tl
+//
+// Conventions
+//  • IDs are UUIDv7 (time-ordered, index-friendly). Tables are snake_case plural via @@map.
+//  • Translatable text lives in JSONB columns shaped { "en": "...", "tet": "...", "pt": "...", "id": "..." }
+//    (see LocalizedText in @fonehaus/shared). `en` is mandatory and is the fallback.
+//  • Money is Decimal(12,2) in USD. Order lines snapshot prices, names and SKUs at checkout.
+//  • Soft delete (`deletedAt`) is used on User, Category, Brand, Product, ProductVariant and Coupon.
+//    The API filters `deletedAt IS NULL`; DB-level guards that Prisma cannot express (CHECK
+//    constraints, pg_trgm search index) are in the hand-written migration `*_db_guards`.
+//  • Denormalised columns (Product.minPrice/maxPrice/compareAtPrice, ratingAvg/ratingCount) are
+//    maintained by the service layer inside the same transaction as the change that affects them.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+enum OrderStatus {
+  PENDING
+  AWAITING_PAYMENT
+  PAYMENT_UNDER_REVIEW
+  PAID
+  PROCESSING
+  SHIPPED
+  READY_FOR_PICKUP
+  COMPLETED
+  CANCELLED
+}
+
+enum FulfillmentMethod {
+  DELIVERY
+  OFFICE_PICKUP
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  PAYPAL
+  TPAY
+  MOSAN
+  CASH_AT_OFFICE
+}
+
+enum PaymentStatus {
+  PENDING
+  PROOF_SUBMITTED
+  APPROVED
+  REJECTED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+/// MANUAL: customer pays to a merchant number/QR and submits a reference + receipt.
+/// API: the gateway calls our webhook/callback and we verify automatically.
+enum PaymentIntegrationMode {
+  MANUAL
+  API
+}
+
+enum GatewayEnvironment {
+  SANDBOX
+  LIVE
+}
+
+enum StockMovementType {
+  RECEIVED
+  ADJUSTMENT
+  RESERVED
+  RELEASED
+  SOLD
+  RETURNED
+}
+
+enum ActorType {
+  SYSTEM
+  CUSTOMER
+  STAFF
+}
+
+enum AnnouncementStyle {
+  INFO
+  PROMO
+  WARNING
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Identity, RBAC & audit
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id    String  @id @default(uuid(7)) @db.Uuid
+  /// Always stored lower-cased by the service layer. Soft-deleted users keep their (anonymised) email.
+  email String  @unique
+  phone String?
+
+  /// argon2id hash. Nullable to allow future social / passwordless sign-in.
+  passwordHash String?
+  firstName    String
+  lastName     String
+  avatarUrl    String?
+  /// Preferred storefront language (en | tet | pt | id); used for emails.
+  locale       String  @default("en")
+
+  status UserStatus @default(ACTIVE)
+  /// One role per user. Roles are DB-driven and editable (permission matrix).
+  roleId String     @db.Uuid
+  role   Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  emailVerifiedAt     DateTime?
+  lastLoginAt         DateTime?
+  lastLoginIp         String?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  refreshTokens        RefreshToken[]
+  addresses            Address[]
+  wishlist             WishlistItem[]
+  reviews              Review[]
+  cart                 Cart?
+  orders               Order[]
+  reviewedPayments     PaymentTransaction[] @relation("PaymentReviewer")
+  statusChanges        OrderStatusHistory[]
+  stockMovements       StockMovement[]
+  auditLogs            AuditLog[]
+
+  @@index([roleId])
+  @@index([status])
+  @@index([phone])
+  @@index([deletedAt])
+  @@map("users")
+}
+
+model Role {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  /// Stable machine key, e.g. SUPER_ADMIN. Custom roles use UPPER_SNAKE_CASE too.
+  key         String  @unique
+  name        String
+  description String?
+  /// System roles cannot be deleted or renamed.
+  isSystem    Boolean @default(false)
+  /// May sign in to /admin.
+  isStaff     Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  /// `resource:action`, e.g. products:create — see PERMISSION_DEFINITIONS in @fonehaus/shared.
+  key         String  @unique
+  resource    String
+  action      String
+  /// Section heading in the permission-matrix editor.
+  group       String
+  description String?
+
+  roles RolePermission[]
+
+  @@index([resource])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+/// Rotating refresh tokens. Only the SHA-256 hash is stored. Tokens in one `familyId`
+/// descend from a single login; presenting an already-rotated token revokes the family.
+model RefreshToken {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @db.Uuid
+  familyId     String    @db.Uuid
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?   @db.Uuid
+  userAgent    String?
+  ipAddress    String?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  /// Nullable: system actions (webhooks, expiry jobs) have no actor. SetNull keeps history if a user is removed.
+  actorId    String?  @db.Uuid
+  /// Snapshots so the log stays readable after the user/role changes.
+  actorEmail String?
+  actorRole  String?
+  /// Dotted verb, e.g. payment.approve, product.price_change, role.permissions_update.
+  action     String
+  entityType String
+  entityId   String?
+  summary    String?
+  before     Json?
+  after      Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+/// Saved customer addresses (Timor-Leste: municipality → administrative post → suco).
+model Address {
+  id                 String   @id @default(uuid(7)) @db.Uuid
+  userId             String   @db.Uuid
+  label              String?
+  recipientName      String
+  phone              String
+  /// ISO 3166-2:TL code, e.g. TL-DI (Dili).
+  municipality       String
+  administrativePost String?
+  suco               String?
+  addressLine        String
+  landmark           String?
+  isDefault          Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Catalog
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Category {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  slug        String  @unique
+  /// LocalizedText
+  name        Json
+  /// LocalizedText
+  description Json?
+  imageUrl    String?
+  /// Icon key resolved to a Lucide icon in the mega-menu.
+  iconKey     String?
+
+  parentId String?    @db.Uuid
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Category[] @relation("CategoryTree")
+
+  sortOrder  Int     @default(0)
+  isActive   Boolean @default(true)
+  /// Shown in the homepage "Shop by Category" grid (ordered by homeOrder).
+  showOnHome Boolean @default(false)
+  homeOrder  Int     @default(0)
+  /// { title?, description? } as LocalizedText
+  seo        Json?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  products Product[]
+
+  @@index([parentId, sortOrder])
+  @@index([showOnHome, homeOrder])
+  @@index([isActive, deletedAt])
+  @@map("categories")
+}
+
+model Brand {
+  id          String  @id @default(uuid(7)) @db.Uuid
+  slug        String  @unique
+  /// Brand names are proper nouns, so not localised.
+  name        String
+  logoUrl     String?
+  /// LocalizedText
+  description Json?
+  website     String?
+  sortOrder   Int     @default(0)
+  isActive    Boolean @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  products Product[]
+
+  @@index([isActive, deletedAt])
+  @@map("brands")
+}
+
+model Product {
+  id   String @id @default(uuid(7)) @db.Uuid
+  slug String @unique
+
+  /// LocalizedText
+  name             Json
+  /// LocalizedText — card / spotlight blurb
+  shortDescription Json?
+  /// LocalizedText — long description on the product page (falls back to shortDescription)
+  description      Json?
+
+  categoryId String   @db.Uuid
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brandId    String?  @db.Uuid
+  brand      Brand?   @relation(fields: [brandId], references: [id], onDelete: SetNull)
+
+  status ProductStatus @default(DRAFT)
+
+  /// Included in the homepage "Featured Products" 5-column grid.
+  isFeatured   Boolean @default(false)
+  /// Shown as one of the two large spotlight cards on the homepage.
+  isSpotlight  Boolean @default(false)
+  isNewArrival Boolean @default(false)
+  /// Renders the HOT pill.
+  isHot        Boolean @default(false)
+
+  // Denormalised from active variants (service layer keeps these in sync).
+  minPrice       Decimal  @default(0) @db.Decimal(12, 2)
+  maxPrice       Decimal  @default(0) @db.Decimal(12, 2)
+  /// Strike-through price of the cheapest variant, if any.
+  compareAtPrice Decimal? @db.Decimal(12, 2)
+  ratingAvg      Decimal  @default(0) @db.Decimal(3, 2)
+  ratingCount    Int      @default(0)
+  soldCount      Int      @default(0)
+  viewCount      Int      @default(0)
+
+  /// ProductSpec[] — see @fonehaus/shared
+  specs      Json?
+  tags       String[]
+  /// Lower-cased concatenation of all locale names, brand, SKUs and tags. Maintained by the service;
+  /// backed by a pg_trgm GIN index (db_guards migration) for the live-search autocomplete.
+  searchText String   @default("")
+  /// { title?, description? } as LocalizedText
+  seo        Json?
+
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  variants       ProductVariant[]
+  images         ProductImage[]
+  reviews        Review[]
+  wishlistItems  WishlistItem[]
+  flashSales     FlashSaleProduct[]
+  heroSlides     HeroSlide[]
+  orderItems     OrderItem[]
+
+  @@index([status, deletedAt])
+  @@index([categoryId, status])
+  @@index([brandId])
+  @@index([isFeatured, status])
+  @@index([isSpotlight, status])
+  @@index([isNewArrival, status])
+  @@index([minPrice])
+  @@index([ratingAvg])
+  @@index([createdAt])
+  @@map("products")
+}
+
+model ProductVariant {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  productId String  @db.Uuid
+  sku       String  @unique
+  /// LocalizedText, e.g. "Black / 256GB". Optional: the UI can derive a label from `attributes`.
+  name      Json?
+  /// VariantAttributes — { color, colorHex, storage, memory, edition, ... }
+  attributes Json   @default("{}")
+
+  price          Decimal  @db.Decimal(12, 2)
+  compareAtPrice Decimal? @db.Decimal(12, 2)
+  /// Internal cost, finance reports only (never exposed on the public API).
+  costPrice      Decimal? @db.Decimal(12, 2)
+
+  /// Physical units on hand.
+  stock             Int     @default(0)
+  /// Units held by unpaid orders. Sellable quantity = stock - reservedStock.
+  reservedStock     Int     @default(0)
+  lowStockThreshold Int     @default(5)
+  weightGrams       Int?
+  barcode           String?
+
+  isDefault Boolean @default(false)
+  isActive  Boolean @default(true)
+  sortOrder Int     @default(0)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  product        Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  images         ProductImage[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+  stockMovements StockMovement[]
+
+  @@index([productId, isActive])
+  @@index([stock])
+  @@map("product_variants")
+}
+
+model ProductImage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  productId String   @db.Uuid
+  /// Set when the image belongs to one variant (e.g. the Silver colourway).
+  variantId String?  @db.Uuid
+  url       String
+  /// LocalizedText
+  alt       Json?
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  product Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([productId, sortOrder])
+  @@index([variantId])
+  @@map("product_images")
+}
+
+/// Audit trail for every change to ProductVariant.stock / reservedStock.
+model StockMovement {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  variantId     String            @db.Uuid
+  type          StockMovementType
+  /// Signed change applied to `stock`.
+  stockDelta    Int               @default(0)
+  /// Signed change applied to `reservedStock`.
+  reservedDelta Int               @default(0)
+  stockAfter    Int
+  reservedAfter Int
+  orderId       String?           @db.Uuid
+  actorId       String?           @db.Uuid
+  note          String?
+  createdAt     DateTime          @default(now())
+
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  order   Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  actor   User?          @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([variantId, createdAt])
+  @@index([orderId])
+  @@map("stock_movements")
+}
+
+model Review {
+  id               String       @id @default(uuid(7)) @db.Uuid
+  productId        String       @db.Uuid
+  userId           String       @db.Uuid
+  /// 1–5 (CHECK constraint in db_guards).
+  rating           Int
+  title            String?
+  body             String?
+  /// Language the review was written in.
+  locale           String       @default("en")
+  status           ReviewStatus @default(PENDING)
+  /// True when the author has a COMPLETED order containing this product.
+  isVerifiedPurchase Boolean    @default(false)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId])
+  @@index([productId, status])
+  @@index([userId])
+  @@map("reviews")
+}
+
+model WishlistItem {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @db.Uuid
+  productId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+  @@map("wishlist_items")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Content & marketing
+// ─────────────────────────────────────────────────────────────────────────────
+
+model HeroSlide {
+  id String @id @default(uuid(7)) @db.Uuid
+
+  /// LocalizedText — pill badge, e.g. "NEW • PREMIUM AUDIO"
+  eyebrow       Json?
+  /// LocalizedText — stacked display headline; lines separated by "\n", the last line renders in the accent colour.
+  headline      Json
+  /// LocalizedText
+  description   Json?
+  /// HeroFeature[] — max 3 (enforced by the API validator).
+  features      Json    @default("[]")
+  /// LocalizedText — e.g. "SHOP NOW"
+  ctaLabel      Json?
+  ctaUrl        String?
+  /// HeroDiscountBadge — floating "-30% OFF LAUNCH" disc.
+  discountBadge Json?
+  /// LocalizedText — script-style accent tagline, e.g. "Feel the Difference"
+  accentTagline Json?
+
+  /// Hero product image used in light mode (and as the default).
+  imageUrl       String
+  /// Optional alternate image for dark mode (the mockups show different colourways).
+  imageDarkUrl   String?
+  imageMobileUrl String?
+  /// LocalizedText
+  imageAlt       Json?
+
+  /// Optional link to the featured product (CTA falls back to ctaUrl).
+  productId String?  @db.Uuid
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  isActive  Boolean   @default(true)
+  sortOrder Int       @default(0)
+  /// Scheduling window; null = open-ended.
+  startsAt  DateTime?
+  endsAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([startsAt, endsAt])
+  @@index([productId])
+  @@map("hero_slides")
+}
+
+model FlashSale {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  slug          String   @unique
+  /// LocalizedText — e.g. "FLASH SALE"
+  title         Json
+  /// LocalizedText — e.g. "Limited Time Deals on Top Tech Products!"
+  subtitle      Json?
+  /// LocalizedText — e.g. "UP TO 50% OFF"
+  discountLabel Json?
+  ctaUrl        String   @default("/deals")
+  bannerImageUrl String?
+  /// Countdown target. The storefront syncs the timer to server time, not the browser clock.
+  startsAt      DateTime
+  endsAt        DateTime
+  isActive      Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products FlashSaleProduct[]
+
+  @@index([isActive, startsAt, endsAt])
+  @@map("flash_sales")
+}
+
+model FlashSaleProduct {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  flashSaleId    String       @db.Uuid
+  productId      String       @db.Uuid
+  discountType   DiscountType @default(PERCENTAGE)
+  /// Percentage (0–100) or fixed USD amount off each variant price.
+  discountValue  Decimal      @db.Decimal(12, 2)
+  /// Max units sellable at the flash price; null = unlimited.
+  stockLimit     Int?
+  soldCount      Int          @default(0)
+  perCustomerLimit Int?
+  sortOrder      Int          @default(0)
+
+  flashSale FlashSale @relation(fields: [flashSaleId], references: [id], onDelete: Cascade)
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([flashSaleId, productId])
+  @@index([productId])
+  @@map("flash_sale_products")
+}
+
+model Coupon {
+  id               String       @id @default(uuid(7)) @db.Uuid
+  /// Stored upper-cased.
+  code             String       @unique
+  /// LocalizedText
+  description      Json?
+  discountType     DiscountType
+  discountValue    Decimal      @db.Decimal(12, 2)
+  minOrderAmount   Decimal?     @db.Decimal(12, 2)
+  /// Cap for percentage coupons.
+  maxDiscountAmount Decimal?    @db.Decimal(12, 2)
+  usageLimit       Int?
+  usedCount        Int          @default(0)
+  perUserLimit     Int?
+  firstOrderOnly   Boolean      @default(false)
+  startsAt         DateTime?
+  endsAt           DateTime?
+  isActive         Boolean      @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  orders Order[]
+  carts  Cart[]
+
+  @@index([isActive, deletedAt])
+  @@map("coupons")
+}
+
+/// Site-wide announcement bar (above the utility bar).
+model Announcement {
+  id        String            @id @default(uuid(7)) @db.Uuid
+  /// LocalizedText
+  message   Json
+  linkUrl   String?
+  /// LocalizedText
+  linkLabel Json?
+  style     AnnouncementStyle @default(INFO)
+  isActive  Boolean           @default(true)
+  sortOrder Int               @default(0)
+  startsAt  DateTime?
+  endsAt    DateTime?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("announcements")
+}
+
+model NewsletterSubscriber {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  email            String    @unique
+  locale           String    @default("en")
+  isActive         Boolean   @default(true)
+  confirmedAt      DateTime?
+  unsubscribedAt   DateTime?
+  unsubscribeToken String    @unique @default(uuid(4))
+  source           String?
+  createdAt        DateTime  @default(now())
+
+  @@index([isActive])
+  @@map("newsletter_subscribers")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Cart, shipping & orders
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Exactly one of userId / guestToken identifies the owner. Guest carts are merged into the
+/// user's cart on login and purged after `expiresAt`.
+model Cart {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String?   @unique @db.Uuid
+  /// Random opaque token stored in an HttpOnly cookie for guests.
+  guestToken String?   @unique
+  couponId   String?   @db.Uuid
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user   User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coupon Coupon?    @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  items  CartItem[]
+
+  @@index([expiresAt])
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  cartId    String   @db.Uuid
+  variantId String   @db.Uuid
+  /// > 0 (CHECK constraint in db_guards).
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cart    Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, variantId])
+  @@index([variantId])
+  @@map("cart_items")
+}
+
+/// Delivery pricing per Timor-Leste municipality (editable in Store Settings).
+model ShippingZone {
+  id                    String   @id @default(uuid(7)) @db.Uuid
+  /// ISO 3166-2:TL, e.g. TL-DI
+  code                  String   @unique
+  name                  String
+  rate                  Decimal  @db.Decimal(12, 2)
+  /// Orders at or above this subtotal ship free; null = never free.
+  freeShippingThreshold Decimal? @db.Decimal(12, 2)
+  estimatedDaysMin      Int      @default(1)
+  estimatedDaysMax      Int      @default(3)
+  isActive              Boolean  @default(true)
+  sortOrder             Int      @default(0)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([isActive, sortOrder])
+  @@map("shipping_zones")
+}
+
+model Order {
+  id          String      @id @default(uuid(7)) @db.Uuid
+  /// Human-friendly public reference, e.g. VNV-260315-7K2Q. Used with email/phone on /track-order.
+  orderNumber String      @unique
+  status      OrderStatus @default(PENDING)
+
+  /// Null for guest checkout.
+  userId        String? @db.Uuid
+  customerName  String
+  customerEmail String
+  customerPhone String
+  /// Language used at checkout — drives transactional emails.
+  locale        String  @default("en")
+
+  fulfillmentMethod FulfillmentMethod
+  paymentMethod     PaymentMethod
+  /// ShippingAddressSnapshot (null for OFFICE_PICKUP).
+  shippingAddress   Json?
+  shippingZoneId    String?           @db.Uuid
+
+  currency      String  @default("USD")
+  subtotal      Decimal @db.Decimal(12, 2)
+  discountTotal Decimal @default(0) @db.Decimal(12, 2)
+  shippingTotal Decimal @default(0) @db.Decimal(12, 2)
+  taxTotal      Decimal @default(0) @db.Decimal(12, 2)
+  total         Decimal @db.Decimal(12, 2)
+
+  couponId   String? @db.Uuid
+  /// Snapshot, in case the coupon is later edited or deleted.
+  couponCode String?
+
+  customerNote String?
+  internalNote String?
+
+  /// Unpaid orders (bank transfer / wallets) and Cash at Office reservations expire at this time;
+  /// a scheduled job cancels them and releases reserved stock.
+  expiresAt        DateTime?
+  paidAt           DateTime?
+  shippedAt        DateTime?
+  readyForPickupAt DateTime?
+  completedAt      DateTime?
+  cancelledAt      DateTime?
+  cancelReason     String?
+  carrier          String?
+  trackingNumber   String?
+  /// Client IP at checkout (fraud review).
+  placedFromIp     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  shippingZone ShippingZone?        @relation(fields: [shippingZoneId], references: [id], onDelete: SetNull)
+  coupon       Coupon?              @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  items        OrderItem[]
+  payments     PaymentTransaction[]
+  history      OrderStatusHistory[]
+  stockMovements StockMovement[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@index([customerEmail])
+  @@index([customerPhone])
+  @@index([paymentMethod, status])
+  @@index([expiresAt])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  orderId   String  @db.Uuid
+  /// Nullable so catalog clean-up never destroys order history; the snapshot columns below are authoritative.
+  productId String? @db.Uuid
+  variantId String? @db.Uuid
+
+  // ── Snapshot at purchase time ──
+  /// LocalizedText
+  productName    Json
+  /// LocalizedText
+  variantName    Json?
+  sku            String
+  imageUrl       String?
+  /// VariantAttributes
+  attributes     Json?
+  unitPrice      Decimal  @db.Decimal(12, 2)
+  /// Original price before any flash-sale / sale discount (for invoices).
+  compareAtPrice Decimal? @db.Decimal(12, 2)
+  quantity       Int
+  lineTotal      Decimal  @db.Decimal(12, 2)
+  /// Set when the line was bought at a flash-sale price.
+  flashSaleId    String?  @db.Uuid
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([variantId])
+  @@map("order_items")
+}
+
+/// One row per payment attempt. An order may have several (e.g. a rejected receipt followed by a re-upload).
+model PaymentTransaction {
+  id       String        @id @default(uuid(7)) @db.Uuid
+  orderId  String        @db.Uuid
+  method   PaymentMethod
+  status   PaymentStatus @default(PENDING)
+  amount   Decimal       @db.Decimal(12, 2)
+  currency String        @default("USD")
+
+  // ── Manual methods: bank transfer, T-Pay, Mosan ──
+  /// Customer-entered bank reference / wallet transaction ID.
+  customerReference String?
+  payerName         String?
+  proofUrl          String?
+  proofMimeType     String?
+  proofOriginalName String?
+  submittedAt       DateTime?
+
+  // ── Gateway methods: PayPal, T-Pay / Mosan in API mode ──
+  /// e.g. PayPal order ID
+  providerOrderId   String?
+  /// e.g. PayPal capture ID — unique, makes capture handling idempotent.
+  providerCaptureId String?  @unique
+  providerPayload   Json?
+
+  // ── Review (finance) ──
+  reviewedById    String?   @db.Uuid
+  reviewedAt      DateTime?
+  rejectionReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order    Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reviewer User? @relation("PaymentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([status, method])
+  @@index([providerOrderId])
+  @@index([submittedAt])
+  @@map("payment_transactions")
+}
+
+/// Deduplicates gateway webhooks/callbacks (PayPal PAYMENT.CAPTURE.COMPLETED, T-Pay, Mosan).
+model PaymentWebhookEvent {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  provider    PaymentMethod
+  /// Provider's event ID.
+  eventId     String
+  eventType   String
+  payload     Json
+  /// Null until successfully processed.
+  processedAt DateTime?
+  error       String?
+  createdAt   DateTime      @default(now())
+
+  @@unique([provider, eventId])
+  @@index([createdAt])
+  @@map("payment_webhook_events")
+}
+
+model OrderStatusHistory {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  orderId    String       @db.Uuid
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  note       String?
+  actorType  ActorType    @default(SYSTEM)
+  actorId    String?      @db.Uuid
+  createdAt  DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Configuration
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// One row per payment method, editable from Admin → Store Settings → Payments.
+model PaymentMethodConfig {
+  id              String                 @id @default(uuid(7)) @db.Uuid
+  method          PaymentMethod          @unique
+  isEnabled       Boolean                @default(false)
+  /// MANUAL or API (meaningful for TPAY / MOSAN; BANK_TRANSFER and CASH_AT_OFFICE are always MANUAL, PAYPAL always API).
+  integrationMode PaymentIntegrationMode @default(MANUAL)
+  /// SANDBOX / LIVE toggle (PayPal and API-mode wallets).
+  environment     GatewayEnvironment     @default(SANDBOX)
+  /// LocalizedText — name on the checkout payment selector.
+  displayName     Json
+  /// LocalizedText — instructions shown after the customer picks the method.
+  instructions    Json?
+  /// Non-secret settings: bank accounts, merchant number, QR image, pickup window, PayPal client ID.
+  /// Shapes: BankTransferConfig | MobileWalletConfig | PayPalConfig | CashAtOfficeConfig (@fonehaus/shared).
+  config          Json                   @default("{}")
+  /// AES-256-GCM encrypted JSON of API secrets (PayPal client secret, webhook ID, T-Pay/Mosan API keys).
+  /// Never returned by any API endpoint.
+  secretsEncrypted String?
+  minAmount       Decimal?               @db.Decimal(12, 2)
+  maxAmount       Decimal?               @db.Decimal(12, 2)
+  sortOrder       Int                    @default(0)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  @@map("payment_method_configs")
+}
+
+/// Key/value store for store-wide settings (contact info, office address, tax, shipping defaults, social links).
+model StoreSetting {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// Dotted key, e.g. store.contact, store.office, tax.config
+  key       String   @unique
+  value     Json
+  /// Settings-page tab: general | contact | shipping | tax | social
+  group     String   @default("general")
+  /// Safe to expose on the public /settings endpoint (no secrets).
+  isPublic  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@index([group])
+  @@map("store_settings")
+}
