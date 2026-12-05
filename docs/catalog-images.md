@@ -37,7 +37,7 @@ Tools: Python 3 with PIL / numpy / scipy only (no AI model, nothing downloaded).
 ## Heroes (1400×1000)
 * `hero-1` Samsung A07s row, `hero-2` JBL PartyBox 330 + Live 680NC + Live Beam 4, `hero-3` JBL PartyBox On-The-Go 2 Plus + Charge Essential – studio composites (product on the right two thirds, left third empty, no text).
 * `hero-4` A17 poster (face + blue phone, no text), `hero-5` A37 poster (text removed), `hero-6` pink “AWESOME” photo (starts below the neon lettering, ends above caption/badge; the top of her hair is slightly clipped because the neon “S O” letters pass behind the head), `hero-7` Buds4 Pro banner (text painted out, backdrop extended to 7:5, buds sit on the bottom edge). `hero-6` and `hero-7` have no product record (the AWESOME photo shows an unnamed phone).
-* The Galaxy Buds4 Pro (`hero-7`) and Galaxy A37 (`hero-5`) hero slides were removed from the home slider and from the seed; the picture files are kept in `public/catalog/hero/` in case they are needed again.
+* The Galaxy Buds4 Pro (`hero-7`), Galaxy A37 (`hero-5`) and JBL PartyBox (`hero-3`) hero slides were removed from the home slider and from the seed; the picture files are kept in `public/catalog/hero/` in case they are needed again.
 * The source banner for hero-7/Buds main had a 1–2 px white top row / right column; it was trimmed.
 
 ## Other files

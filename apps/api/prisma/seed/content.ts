@@ -88,24 +88,6 @@ const HEROES: HeroSeed[] = [
     ctaLabel: SHOP_NOW,
   },
   {
-    id: HERO_IDS[3],
-    file: 'hero-3.webp',
-    link: '/store?category=speakers',
-    eyebrow: L('JBL PARTYBOX • SPEAKERS', 'JBL PARTYBOX • ALTO-VOZ', 'JBL PARTYBOX • COLUNAS', 'JBL PARTYBOX • SPEAKER'),
-    headline: L('BRING THE\nPARTY', 'LORI FESTA\nBA OIN', 'LEVE A\nFESTA', 'BAWA\nPESTANYA'),
-    description: L(
-      'PartyBox On-the-Go 2 Plus with a light show and two wireless microphones, plus the rugged JBL Charge.',
-      'PartyBox On-the-Go 2 Plus ho naroman no mikrofone sein kabu rua, no JBL Charge ne’ebé rezistente.',
-      'PartyBox On-the-Go 2 Plus com luzes e dois microfones sem fios, e a robusta JBL Charge.',
-      'PartyBox On-the-Go 2 Plus dengan lampu dan dua mikrofon nirkabel, plus JBL Charge yang tangguh.',
-    ),
-    features: [
-      { icon: 'microphone', label: L('2 mics', 'Mikrofone 2', '2 microfones', '2 mikrofon'), caption: L('Wireless', 'Sein kabu', 'Sem fios', 'Nirkabel') },
-      { icon: 'bluetooth', label: L('Bluetooth', 'Bluetooth', 'Bluetooth', 'Bluetooth'), caption: L('Stable connection', 'Ligasaun estavel', 'Ligação estável', 'Koneksi stabil') },
-    ],
-    ctaLabel: SHOP_NOW,
-  },
-  {
     id: HERO_IDS[6],
     file: 'hero-6.webp',
     link: '/store?category=smartphones',
