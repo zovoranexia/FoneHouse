@@ -205,7 +205,20 @@
     "notFound": "Produtu la hetan",
     "gallery": "Imajen produtu",
     "showImage": "Hatudu imajen {n}",
-    "pickColor": "Kór: {value}"
+    "pickColor": "Kór: {value}",
+    "youSave": "Ita poupa {amount}",
+    "quantity": "Kuantidade",
+    "genuine": "Produtu orijinál 100%",
+    "genuineText": "FoneHaus faan no suporta",
+    "warrantyShort": "Inklui garantia",
+    "warrantyText": "Garantia polítika kobre",
+    "securePay": "Pagamentu fasil no seguru",
+    "securePayText": "Transferénsia bankária, T-Pay, Mosan ka osan-kontante",
+    "delivery": "Entrega no foti iha eskritóriu",
+    "previousImage": "Imajen anterior",
+    "nextImage": "Imajen tuir mai",
+    "details": "Detallu produtu",
+    "keyFeatures": "Karakterístika prinsipál"
   },
   "store": {
     "title": "Loja",

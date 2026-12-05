@@ -37,12 +37,12 @@ export function Reviews({ slug }: { slug: string }) {
   const summary = data?.summary;
   return (
     <section id="reviews" className="scroll-mt-32" aria-labelledby="reviews-title">
-      <h2 id="reviews-title" className="mb-5 text-2xl font-extrabold">{t('reviews')}</h2>
+      <h2 id="reviews-title" className="mb-5 flex items-center gap-3 text-2xl font-extrabold"><span aria-hidden className="h-7 w-1.5 rounded-full bg-[linear-gradient(180deg,#4b53f0,#1d2399)]" />{t('reviews')}</h2>
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         <div>
           {summary && summary.count > 0 && (
-            <div className="rounded-xl border border-border bg-card p-5">
-              <p className="text-4xl font-extrabold">{summary.average.toFixed(1)}</p>
+            <div className="rounded-3xl border border-border bg-card p-6 shadow-card">
+              <p className="text-5xl font-extrabold text-primary dark:text-gold-light">{summary.average.toFixed(1)}</p>
               <Stars value={summary.average} size={18} />
               <p className="mt-1 text-sm text-muted-foreground">{t('reviewsCount', { count: summary.count })}</p>
               <ul className="mt-4 space-y-1.5" aria-hidden>
@@ -60,7 +60,7 @@ export function Reviews({ slug }: { slug: string }) {
             </div>
           )}
 
-          <div className="mt-4 rounded-xl border border-border bg-card p-5">
+          <div className="mt-4 rounded-3xl border border-border bg-card p-6 shadow-card">
             <h3 className="mb-3 font-bold">{t('writeReview')}</h3>
             {!user ? (
               <Button asChild variant="outline" className="w-full"><Link href={`/login?next=${encodeURIComponent(`/product/${slug}`)}`}>{t('signInToReview')}</Link></Button>
@@ -88,11 +88,11 @@ export function Reviews({ slug }: { slug: string }) {
 
         <div>
           {!data || data.items.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{t('noReviews')}</p>
+            <p className="rounded-3xl border border-dashed border-primary/30 bg-primary/[0.03] p-10 text-center text-muted-foreground">{t('noReviews')}</p>
           ) : (
-            <ul className="divide-y divide-border">
+            <ul className="space-y-3">
               {data.items.map((r) => (
-                <li key={r.id} className="py-5 first:pt-0">
+                <li key={r.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Stars value={r.rating} />
                     {r.title && <h3 className="font-semibold">{r.title}</h3>}

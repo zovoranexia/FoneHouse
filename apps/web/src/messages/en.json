@@ -205,7 +205,20 @@
     "notFound": "Product not found",
     "gallery": "Product images",
     "showImage": "Show image {n}",
-    "pickColor": "Colour: {value}"
+    "pickColor": "Colour: {value}",
+    "youSave": "You save {amount}",
+    "quantity": "Quantity",
+    "genuine": "100% genuine products",
+    "genuineText": "Sold and supported by FoneHaus",
+    "warrantyShort": "Warranty included",
+    "warrantyText": "Covered by our warranty policy",
+    "securePay": "Easy, secure payment",
+    "securePayText": "Bank transfer, T-Pay, Mosan or cash",
+    "delivery": "Delivery & pickup",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "details": "Product details",
+    "keyFeatures": "Key features"
   },
   "store": {
     "title": "Store",

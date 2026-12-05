@@ -205,7 +205,20 @@
     "notFound": "Produk tidak ditemukan",
     "gallery": "Gambar produk",
     "showImage": "Tampilkan gambar {n}",
-    "pickColor": "Warna: {value}"
+    "pickColor": "Warna: {value}",
+    "youSave": "Hemat {amount}",
+    "quantity": "Jumlah",
+    "genuine": "Produk 100% asli",
+    "genuineText": "Dijual dan didukung oleh FoneHaus",
+    "warrantyShort": "Termasuk garansi",
+    "warrantyText": "Dilindungi kebijakan garansi kami",
+    "securePay": "Pembayaran mudah dan aman",
+    "securePayText": "Transfer bank, T-Pay, Mosan atau tunai",
+    "delivery": "Pengiriman & ambil di toko",
+    "previousImage": "Gambar sebelumnya",
+    "nextImage": "Gambar berikutnya",
+    "details": "Detail produk",
+    "keyFeatures": "Fitur utama"
   },
   "store": {
     "title": "Toko",
