@@ -558,7 +558,13 @@
     "orderHelp": "Iha pergunta kona-ba enkomenda? Prepara ita-nia númeru enkomenda.",
     "callNow": "Telefone agora",
     "writeUs": "Haruka e-mail",
-    "followText": "Notísia, sasán foun no ofertas husi FoneHaus."
+    "followText": "Notísia, sasán foun no ofertas husi FoneHaus.",
+    "whatsapp": "WhatsApp",
+    "chatNow": "Koalia agora",
+    "directions": "Dalan atu bá",
+    "faqTitle": "Resposta lais",
+    "faqText": "Entrega, fila fali, garantia no pagamentu esplika.",
+    "faqLink": "Lee FAQ"
   },
   "brandsPage": {
     "intro": "Marka sira ne'ebé ami iha, hotu iha fatin ida."

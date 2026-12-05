@@ -558,7 +558,13 @@
     "orderHelp": "Dúvidas sobre uma encomenda? Tenha o número da encomenda à mão.",
     "callNow": "Ligar agora",
     "writeUs": "Enviar e-mail",
-    "followText": "Novidades, novos produtos e ofertas da FoneHaus."
+    "followText": "Novidades, novos produtos e ofertas da FoneHaus.",
+    "whatsapp": "WhatsApp",
+    "chatNow": "Conversar agora",
+    "directions": "Como chegar",
+    "faqTitle": "Respostas rápidas",
+    "faqText": "Entrega, devoluções, garantia e pagamentos explicados.",
+    "faqLink": "Ler as FAQ"
   },
   "brandsPage": {
     "intro": "As marcas que temos, todas num só lugar."

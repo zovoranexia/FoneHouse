@@ -558,7 +558,13 @@
     "orderHelp": "Questions about an order? Have your order number ready.",
     "callNow": "Call now",
     "writeUs": "Send e-mail",
-    "followText": "News, new arrivals and offers from FoneHaus."
+    "followText": "News, new arrivals and offers from FoneHaus.",
+    "whatsapp": "WhatsApp",
+    "chatNow": "Chat now",
+    "directions": "Get directions",
+    "faqTitle": "Quick answers",
+    "faqText": "Delivery, returns, warranty and payments explained.",
+    "faqLink": "Read the FAQs"
   },
   "brandsPage": {
     "intro": "The brands we stock, all in one place."
