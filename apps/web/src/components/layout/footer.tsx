@@ -1,19 +1,21 @@
-import { Facebook, Globe, Instagram, Linkedin, Twitter, Youtube, type LucideIcon } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Logo } from '@/components/common/logo';
 import { PaymentLogo } from '@/components/common/payment-logo';
+import { SocialIcons } from '@/components/common/social-links';
 import { Link } from '@/i18n/navigation';
 import type { PublicSettings } from '@/lib/api-types';
-import { SOCIAL_KEYS } from '@/lib/site';
 import { NewsletterForm } from './newsletter-form';
-
-const SOCIAL_ICON: Record<string, LucideIcon> = { facebook: Facebook, instagram: Instagram, youtube: Youtube, x: Twitter, linkedin: Linkedin, pinterest: Globe };
 
 export async function Footer({ settings }: { settings: PublicSettings | null }) {
   const t = await getTranslations('footer');
   const n = await getTranslations('nav');
-  const social = settings?.['store.social'] ?? {};
-  const socialLinks = SOCIAL_KEYS.filter((k) => social[k]).map((k) => ({ key: k, url: social[k]!, Icon: SOCIAL_ICON[k] ?? Globe }));
+  const locale = await getLocale();
+  const social = settings?.['store.social'];
+  const profile = settings?.['store.profile'];
+  const contact = settings?.['store.contact'];
+  const office = settings?.['store.office'];
+  const about = profile?.about?.[locale] || profile?.about?.en || t('tagline');
 
   const col = 'space-y-2.5 text-sm text-muted-foreground';
   const a = 'hover:text-foreground transition-colors';
@@ -22,18 +24,34 @@ export async function Footer({ settings }: { settings: PublicSettings | null }) 
       <div className="container-shop grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">{t('tagline')}</p>
-          {socialLinks.length > 0 && (
-            <ul className="mt-5 flex gap-2" aria-label={t('social')}>
-              {socialLinks.map(({ key, url, Icon }) => (
-                <li key={key}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={key} className="flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-gold hover:text-gold">
-                    <Icon className="size-4" aria-hidden />
+          <p className="mt-4 max-w-sm text-sm text-muted-foreground">{about}</p>
+          <ul className="mt-5 space-y-2.5 text-sm text-muted-foreground">
+            {office?.addressLine && (
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold-light" aria-hidden />
+                {office.mapUrl ? (
+                  <a className="hover:text-foreground transition-colors" href={office.mapUrl} target="_blank" rel="noopener noreferrer">
+                    {office.addressLine}
                   </a>
-                </li>
-              ))}
-            </ul>
-          )}
+                ) : (
+                  <span>{office.addressLine}</span>
+                )}
+              </li>
+            )}
+            {contact?.phone && (
+              <li className="flex items-center gap-2.5">
+                <Phone className="size-4 shrink-0 text-gold-light" aria-hidden />
+                <a className="hover:text-foreground transition-colors" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+              </li>
+            )}
+            {contact?.supportEmail && (
+              <li className="flex items-center gap-2.5">
+                <Mail className="size-4 shrink-0 text-gold-light" aria-hidden />
+                <a className="hover:text-foreground transition-colors" href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>
+              </li>
+            )}
+          </ul>
+          <SocialIcons social={social} label={t('social')} className="mt-5" onDark />
         </div>
 
         <nav aria-label={t('shop')}>

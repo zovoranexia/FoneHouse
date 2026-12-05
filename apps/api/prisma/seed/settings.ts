@@ -23,6 +23,12 @@ const SETTINGS: SettingSeed[] = [
         'Mais telemóveis. Mais escolha.',
         'Lebih banyak ponsel. Lebih banyak pilihan.',
       ),
+      about: L(
+        'In the business of providing the best customer service and experience to mobile phone users. Retail stores operating in Papua New Guinea and Timor-Leste.',
+        'Ami servisu atu fó atendimentu no esperiénsia di’ak liu ba utilizadór telemóvel sira. Loja retalhu iha Papua Nova Gine no Timor-Leste.',
+        'Dedicamo-nos a oferecer o melhor atendimento ao cliente e a melhor experiência aos utilizadores de telemóveis. Lojas de retalho na Papua-Nova Guiné e em Timor-Leste.',
+        'Berkomitmen memberikan layanan pelanggan dan pengalaman terbaik bagi pengguna ponsel. Toko ritel beroperasi di Papua Nugini dan Timor-Leste.',
+      ),
     },
   },
   {
@@ -35,32 +41,38 @@ const SETTINGS: SettingSeed[] = [
     key: 'store.contact',
     group: 'contact',
     isPublic: true,
-    // Placeholder phone — replace in Admin → Settings → Contact.
-    value: { supportEmail: 'support@fonehaus.tl', phone: '+670 7000 0000', whatsapp: '' },
+    // Phone from the FoneHaus company profile. No public e-mail address was supplied: add one in Admin → Settings → Contact
+    // (it is then shown in the top bar, footer and contact page).
+    value: { supportEmail: '', phone: '+670 7307 5555', whatsapp: '' },
   },
   {
     key: 'store.office',
     group: 'contact',
     isPublic: true,
     value: {
-      name: 'FoneHaus Office',
-      addressLine: 'Dili, Timor-Leste', // replace with the street address
+      name: 'FoneHaus Timor Plaza',
+      addressLine: 'Level 1 & 2, Timor Plaza, Dili, Timor-Leste',
       municipality: 'TL-DI',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dili%2C+Timor-Leste',
-      openingHours: L(
-        'Mon–Fri 09:00–17:00, Sat 09:00–13:00',
-        'Segunda–Sexta 09:00–17:00, Sábadu 09:00–13:00',
-        'Seg–Sex 09:00–17:00, Sáb 09:00–13:00',
-        'Sen–Jum 09:00–17:00, Sab 09:00–13:00',
-      ),
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Timor+Plaza%2C+Dili%2C+Timor-Leste',
+      // Opening hours were not supplied; fill them in Admin → Settings → Office & pickup (empty = not shown).
+      openingHours: L('', '', '', ''),
     },
   },
   {
-    // Empty strings are hidden by the footer; fill in from Admin → Settings → Social.
+    // Empty strings are hidden by the footer; edit in Admin → Settings → Social.
     key: 'store.social',
     group: 'social',
     isPublic: true,
-    value: { facebook: '', instagram: '', youtube: '', x: '', pinterest: '', linkedin: '', whatsapp: '' },
+    value: {
+      instagram: 'https://www.instagram.com/fonehaustimor',
+      tiktok: 'https://www.tiktok.com/@fonehaustimorleste',
+      youtube: 'https://www.youtube.com/@fonehaustimorleste',
+      facebook: '',
+      x: '',
+      pinterest: '',
+      linkedin: '',
+      whatsapp: '',
+    },
   },
   {
     key: 'shipping.config',

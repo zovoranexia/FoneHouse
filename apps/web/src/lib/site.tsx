@@ -130,4 +130,4 @@ export function iconFor(key: string | null | undefined): LucideIcon {
   return (key && ICONS[key]) || Sparkles;
 }
 
-export const SOCIAL_KEYS = ['facebook', 'instagram', 'youtube', 'x', 'pinterest', 'linkedin'] as const;
+export const SOCIAL_KEYS = ['instagram', 'tiktok', 'youtube', 'facebook', 'x', 'pinterest', 'linkedin'] as const;

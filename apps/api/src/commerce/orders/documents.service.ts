@@ -102,8 +102,8 @@ export class DocumentsService {
       kind === 'slip'
         ? `<div class="box"><p class="big">${esc(t.payBy)}: <b>${order.expiresAt ? esc(dt(order.expiresAt)) : '—'}</b></p><p>${esc(t.present)}</p>
            <p><b>${esc(t.pickup)}:</b><br>${esc(office.name)}<br>${esc(office.addressLine)}${office.mapUrl ? `<br><a href="${esc(office.mapUrl)}">${esc(office.mapUrl)}</a>` : ''}</p>
-           ${office.openingHours ? `<p><b>${esc(t.hours)}:</b> ${esc(resolveLocalized(office.openingHours, locale))}</p>` : ''}
-           ${contact.phone ? `<p>☎ ${esc(contact.phone)} · ${esc(contact.supportEmail)}</p>` : ''}</div>`
+           ${office.openingHours && resolveLocalized(office.openingHours, locale) ? `<p><b>${esc(t.hours)}:</b> ${esc(resolveLocalized(office.openingHours, locale))}</p>` : ''}
+           ${contact.phone ? `<p>☎ ${[contact.phone, contact.supportEmail].filter(Boolean).map((v) => esc(v)).join(' · ')}</p>` : ''}</div>`
         : `<div class="box paid"><p class="big">✔ ${esc(t.paid)}</p><p>${esc(t.paidOn)}: ${order.paidAt ? esc(dt(order.paidAt)) : ''} · ${esc(t.method)}: ${esc(order.paymentMethod.replace(/_/g, ' '))}</p></div>`;
 
     return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

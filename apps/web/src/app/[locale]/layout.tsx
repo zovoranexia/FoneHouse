@@ -31,10 +31,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'footer' });
+  const settings = await apiGet<PublicSettings>('/settings/public', { revalidate: 120 });
+  const about = settings?.['store.profile']?.about;
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: 'FoneHaus — shop.fonehaus.tl', template: '%s | FoneHaus' },
-    description: t('tagline'),
+    description: about?.[locale] || about?.en || t('tagline'),
     applicationName: 'FoneHaus',
     openGraph: { type: 'website', siteName: 'FoneHaus', locale: LOCALE_META[locale as Locale]?.htmlLang },
     icons: { icon: [{ url: '/brand/icon-32.png', sizes: '32x32' }, { url: '/brand/icon-192.png', sizes: '192x192' }], apple: '/brand/icon-180.png' },
@@ -60,11 +62,27 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     getTranslations('common'),
   ]);
   const contact = settings?.['store.contact'];
+  const office = settings?.['store.office'];
+  const profile = settings?.['store.profile'];
+  const sameAs = Object.values(settings?.['store.social'] ?? {}).filter(Boolean);
+  // schema.org description of the shop for search engines (name, address, phone and social profiles come from the store settings)
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ElectronicsStore',
+    name: profile?.name || 'FoneHaus',
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/fonehaus-logo.png`,
+    ...(profile?.about?.en ? { description: profile.about.en } : {}),
+    ...(contact?.phone ? { telephone: contact.phone } : {}),
+    ...(office?.addressLine ? { address: { '@type': 'PostalAddress', streetAddress: office.addressLine, addressLocality: 'Dili', addressCountry: 'TL' } } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
 
   return (
     <html lang={LOCALE_META[locale as Locale].htmlLang} suppressHydrationWarning className={`${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
           <Providers locale={locale}>
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-gold-gradient focus:px-4 focus:py-2 focus:font-semibold focus:text-white">
               {t('skipToContent')}

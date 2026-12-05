@@ -261,7 +261,7 @@ export interface PublicSettings {
   'store.contact'?: { supportEmail?: string; phone?: string; whatsapp?: string };
   'store.office'?: { name?: string; addressLine?: string; mapUrl?: string; openingHours?: Record<string, string> };
   'store.social'?: Record<string, string>;
-  'store.profile'?: { name?: string; tagline?: Record<string, string> };
+  'store.profile'?: { name?: string; tagline?: Record<string, string>; about?: Record<string, string> };
   'shipping.config'?: { officePickupEnabled?: boolean; deliveryEnabled?: boolean; defaultFreeShippingThreshold?: number };
   'tax.config'?: { enabled?: boolean; ratePercent?: number };
 }
