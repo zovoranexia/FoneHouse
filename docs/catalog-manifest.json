@@ -165,6 +165,68 @@
       "notes": "main = full-bleed square crop of the diagonal phones (title, logos and footer cropped away)"
     },
     {
+      "slug": "iphone-18-pro",
+      "name": "iPhone 18 Pro",
+      "brand": "Apple",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/iphone-18-pro/main.webp",
+      "gallery": [],
+      "posterPriceUsd": null,
+      "suppliedPriceUsd": 1465.62,
+      "suppliedStock": 4,
+      "posterFacts": [
+        "6.3-inch Super Retina XDR OLED, up to 120Hz ProMotion",
+        "A20 Pro chip",
+        "48MP Pro Fusion camera system, 18MP Center Stage front camera",
+        "211 g; Burgundy, Glacier, Silver, Black",
+        "Source text quotes S$1,899 for 256GB; the shop set the USD price"
+      ],
+      "notes": "main = the supplied 756x800 render (white backdrop) cut to its content and centred on a 1200x1200 white square, upscaled about 1.4x with Lanczos + light unsharp, so it is slightly soft when zoomed"
+    },
+    {
+      "slug": "hoco-y25-smart-sports-watch",
+      "name": "hoco Y25 Smart Sports Watch",
+      "brand": "hoco",
+      "category": "smartwatches",
+      "mainMode": "crop",
+      "main": "products/hoco-y25-smart-sports-watch/main.webp",
+      "gallery": [
+        "products/hoco-y25-smart-sports-watch/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "suppliedPriceUsd": 85,
+      "suppliedStock": 12,
+      "posterFacts": [
+        "Y25 Smart sports watch",
+        "Colour shown: black"
+      ],
+      "notes": "main = the whole poster with the hoco wordmark, the colour and model captions, the NWTL logo and the FoneHaus tile whitened out of the plain white backdrop (the strap edge is respected column by column); gallery = the poster with only the NWTL logo and divider removed. Price and stock were given by the shop, not printed on the poster."
+    },
+    {
+      "slug": "redmi-15c",
+      "name": "Redmi 15C",
+      "brand": "Xiaomi",
+      "category": "smartphones",
+      "mainMode": "crop",
+      "main": "products/redmi-15c/main.webp",
+      "gallery": [
+        "products/redmi-15c/gallery-1.webp"
+      ],
+      "posterPriceUsd": null,
+      "variantPricesUsd": {
+        "4GB + 128GB": 129,
+        "6GB + 128GB": 139,
+        "8GB + 256GB": 169
+      },
+      "posterFacts": [
+        "Massive 6000mAh (typ) battery",
+        "Immersive 6.9\" display",
+        "Colours shown: blue, peach, mint, black"
+      ],
+      "notes": "main = square crop of the four phones with the Mi logo painted out of the sky (quadratic gradient + borrowed sky texture, feathered edge); gallery = full poster with the NWTL logo and divider painted out of the white footer band (FoneHaus tile kept)"
+    },
+    {
       "slug": "jbl-charge-essential-3-se",
       "name": "JBL Charge Essential 3 SE",
       "brand": "JBL",

@@ -87,6 +87,9 @@ const SPEC = {
   features: L('Highlights', 'Aspetu prinsipál', 'Destaques', 'Keunggulan'),
   support: L('Updates', 'Atualizasaun', 'Atualizações', 'Pembaruan'),
   charging: L('Charging', 'Karregamentu', 'Carregamento', 'Pengisian daya'),
+  battery: L('Battery', 'Bateria', 'Bateria', 'Baterai'),
+  frontCamera: L('Front camera', 'Kámara oin', 'Câmara frontal', 'Kamera depan'),
+  weight: L('Weight', 'Todan', 'Peso', 'Berat'),
   connectivity: L('Connectivity', 'Konektividade', 'Conectividade', 'Konektivitas'),
   extras: L('In the box', 'Iha kaixa laran', 'Na caixa', 'Dalam kotak'),
 };
@@ -102,11 +105,15 @@ interface ProductSeed {
   short: LocalizedText;
   /** Printed on the poster. Omit when the poster shows no price: the product is then created as a DRAFT. */
   price?: number;
+  /** Opening stock when the real count is known; otherwise priced products start with STARTER_STOCK. */
+  stock?: number;
   isNew?: boolean;
   featured?: boolean;
   specs: ProductSpec[];
   tags: string[];
   attributes?: VariantAttributes;
+  /** Several priced options (e.g. RAM + storage). The first one is the default; `sku` / `price` above are then unused. */
+  variants?: Array<{ sku: string; name: string; price: number; attributes: VariantAttributes; stock?: number }>;
 }
 
 const PRODUCTS: ProductSeed[] = [
@@ -173,6 +180,40 @@ const PRODUCTS: ProductSeed[] = [
     short: L('50MP AI camera and the first Redmi with a Dynamic RGB charging light.', 'Kámara AI 50MP no Redmi dahuluk ho naroman RGB dinámiku bainhira karega.', 'Câmara AI de 50MP e o primeiro Redmi com luz RGB dinâmica de carregamento.', 'Kamera AI 50MP dan Redmi pertama dengan lampu RGB dinamis saat mengisi daya.'),
     specs: [spec(SPEC.camera, '50MP AI camera'), spec(SPEC.charging, 'Dynamic RGB charging light'), spec(SPEC.software, 'Xiaomi HyperOS')],
     tags: ['redmi', 'xiaomi', 'hyperos'],
+  },
+  {
+    slug: 'redmi-15c', sku: 'FH-RDM-15C', category: 'smartphones', brand: 'xiaomi', name: 'Redmi 15C', isNew: true, featured: true,
+    short: L('Massive 6000mAh (typ) battery and an immersive 6.9" display.', 'Bateria 6000mAh (tip.) boot no ekran 6.9" ne’ebé imersivu.', 'Bateria enorme de 6000mAh (típ.) e ecrã imersivo de 6,9".', 'Baterai besar 6000mAh (tipikal) dan layar imersif 6,9".'),
+    specs: [
+      spec(SPEC.display, '6.9" display'),
+      spec(SPEC.battery, '6000mAh (typ)'),
+      spec(SPEC.memory, '4GB / 6GB / 8GB RAM'),
+      spec(SPEC.storage, '128GB / 256GB'),
+      spec(SPEC.colours, 'Blue, Peach, Mint, Black'),
+    ],
+    tags: ['redmi', 'xiaomi', '15c', '6000mah'],
+    variants: [
+      { sku: 'FH-RDM-15C-4-128', name: '4GB + 128GB', price: 129, attributes: { memory: '4GB', storage: '128GB' } },
+      { sku: 'FH-RDM-15C-6-128', name: '6GB + 128GB', price: 139, attributes: { memory: '6GB', storage: '128GB' } },
+      { sku: 'FH-RDM-15C-8-256', name: '8GB + 256GB', price: 169, attributes: { memory: '8GB', storage: '256GB' } },
+    ],
+  },
+  {
+    slug: 'iphone-18-pro', sku: 'FH-APL-IP18P', category: 'smartphones', brand: 'apple', name: 'iPhone 18 Pro', isNew: true, featured: true,
+    short: L('6.3-inch Super Retina XDR display with 120Hz ProMotion, the A20 Pro chip and a 48MP Pro Fusion camera system.', 'Ekran Super Retina XDR 6.3-inch ho ProMotion 120Hz, xip A20 Pro no sistema kámara Pro Fusion 48MP.', 'Ecrã Super Retina XDR de 6,3 polegadas com ProMotion a 120Hz, chip A20 Pro e sistema de câmaras Pro Fusion de 48MP.', 'Layar Super Retina XDR 6,3 inci dengan ProMotion 120Hz, chip A20 Pro, dan sistem kamera Pro Fusion 48MP.'),
+    specs: [
+      spec(SPEC.display, '6.3-inch Super Retina XDR OLED, up to 120Hz ProMotion'),
+      spec(SPEC.processor, 'A20 Pro chip'),
+      spec(SPEC.camera, '48MP Pro Fusion camera system'),
+      spec(SPEC.frontCamera, '18MP Center Stage front camera'),
+      spec(SPEC.storage, '256GB, with options up to 2TB'),
+      spec(SPEC.weight, '211 g'),
+      spec(SPEC.colours, 'Burgundy, Glacier, Silver, Black'),
+    ],
+    tags: ['apple', 'iphone', 'iphone 18 pro', 'a20 pro'],
+    variants: [
+      { sku: 'FH-APL-IP18P-256', name: '256GB', price: 1465.62, stock: 4, attributes: { storage: '256GB' } },
+    ],
   },
 
   // ── JBL (six prices from the "Gift ideas" poster) ─────────────────────────
@@ -258,6 +299,13 @@ const PRODUCTS: ProductSeed[] = [
     short: L('Foldable handheld fan with a transparent body and digital display.', 'Ventilador liman nian ne’ebé bele dobra, ho isin transparente no ekran dijitál.', 'Ventoinha de mão dobrável com corpo transparente e visor digital.', 'Kipas genggam lipat dengan bodi transparan dan layar digital.'),
     specs: [spec(SPEC.features, 'Foldable, transparent body, digital display')], tags: ['hoco', 'fan', 'gadget'],
   },
+
+  // ── hoco (price and stock supplied by the shop) ───────────────────────────
+  {
+    slug: 'hoco-y25-smart-sports-watch', sku: 'FH-HOCO-Y25', category: 'smartwatches', brand: 'hoco', name: 'hoco Y25 Smart Sports Watch', price: 85, stock: 12, isNew: true,
+    short: L('Smart sports watch with a colour display and a soft black silicone strap.', 'Relójiu matenek desportu ho ekran kór no tali silikón metin ne’ebé nakloke.', 'Smartwatch desportivo com ecrã a cores e pulseira de silicone preta macia.', 'Jam tangan pintar olahraga dengan layar warna dan tali silikon hitam yang lembut.'),
+    specs: [spec(SPEC.features, 'Smart sports watch, colour display'), spec(SPEC.colours, 'Black')], tags: ['hoco', 'smartwatch', 'sport', 'y25'],
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -319,8 +367,11 @@ export async function seedCatalog(prisma: PrismaClient): Promise<Map<string, str
     const brId = brandId.get(p.brand);
     if (!catId || !brId) throw new Error(`Product ${p.slug}: unknown category "${p.category}" or brand "${p.brand}"`);
 
-    const priced = p.price !== undefined;
-    const price = p.price ?? 0;
+    const options = p.variants ?? [];
+    const priced = p.price !== undefined || options.length > 0;
+    const prices = options.length > 0 ? options.map((v) => v.price) : [p.price ?? 0];
+    const price = Math.min(...prices);
+    const maxPrice = Math.max(...prices);
     if (!priced) drafts++;
     const brandName = BRANDS.find((b) => b.slug === p.brand)?.name ?? '';
     const searchText = [p.name, brandName, p.sku, ...p.tags].join(' ').toLowerCase();
@@ -339,7 +390,7 @@ export async function seedCatalog(prisma: PrismaClient): Promise<Map<string, str
         isFeatured: priced && (p.featured ?? false),
         isNewArrival: p.isNew ?? false,
         minPrice: price,
-        maxPrice: price,
+        maxPrice,
         ratingAvg: 0,
         ratingCount: 0,
         soldCount: 0,
@@ -348,17 +399,29 @@ export async function seedCatalog(prisma: PrismaClient): Promise<Map<string, str
         searchText,
         publishedAt: priced ? new Date() : null,
         variants: {
-          create: [
-            {
-              sku: p.sku,
-              attributes: json(p.attributes ?? {}),
-              price,
-              stock: priced ? STARTER_STOCK : 0,
-              lowStockThreshold: 3,
-              isDefault: true,
-              sortOrder: 0,
-            },
-          ],
+          create:
+            options.length > 0
+              ? options.map((v, i) => ({
+                  sku: v.sku,
+                  name: json(same(v.name)),
+                  attributes: json(v.attributes),
+                  price: v.price,
+                  stock: v.stock ?? STARTER_STOCK,
+                  lowStockThreshold: 3,
+                  isDefault: i === 0,
+                  sortOrder: i,
+                }))
+              : [
+                  {
+                    sku: p.sku,
+                    attributes: json(p.attributes ?? {}),
+                    price,
+                    stock: priced ? (p.stock ?? STARTER_STOCK) : 0,
+                    lowStockThreshold: 3,
+                    isDefault: true,
+                    sortOrder: 0,
+                  },
+                ],
         },
         images: {
           create: images.map((url, i) => ({ url, alt: json(same(p.name)), sortOrder: i, isPrimary: i === 0 })),
